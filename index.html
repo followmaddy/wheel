@@ -20,7 +20,7 @@ main{max-width:1160px}.intro{text-align:center;margin:30px 0 24px}.intro h1{font
 
 #results-open{margin:12px auto 0}#results-open:not([hidden]){display:block}.places-title{margin:19px 0 8px;font-size:16px}#final-places{max-height:min(28vh,240px);text-align:left}#final-places li{display:grid;grid-template-columns:32px 1fr;gap:8px;align-items:center;padding:8px;border-top:1px solid var(--line);overflow-wrap:anywhere}#final-places strong{color:#ffd36b;text-align:center}.winner{max-height:calc(100dvh - 28px);overflow:auto}
 
-#delete-player-open{margin-top:13px;width:100%}#delete-player-name{overflow-wrap:anywhere}#final-places li{grid-template-columns:26px minmax(0,1fr) auto}.place-hits{font-size:13px;color:var(--muted)}.result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}.winner .result-actions button{margin:0}#final-spins{margin:0 0 7px}#share-status:empty,#share-text[hidden]{display:none}
+#delete-player-open{margin-top:13px;width:100%}#delete-player-name{overflow-wrap:anywhere}#final-places li{grid-template-columns:26px minmax(0,1fr) auto}.place-lives{font-size:13px;color:var(--muted)}.result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}.winner .result-actions button{margin:0}#final-spins{margin:0 0 7px}#share-status:empty,#share-text[hidden]{display:none}
 
 .timing-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.timing-controls .duration{align-content:space-between;margin:0}.timing-controls input{width:100%;min-width:0}.timing-controls .duration span{gap:6px}
 
@@ -180,7 +180,7 @@ function showResults(player) {
   for (const {place,player:item} of finalStandings(player)) {
     const row = element('li');
     row.append(element('strong',place ?? '—'),element('span',item.name + (place === null ? ' · порядок выбывания неизвестен' : '')),
-      element('span','Выпадений: ' + (item.hits ?? 0),'place-hits'));
+      element('span','Жизней изначально: ' + item.initialLives,'place-lives'));
     rows.append(row);
   }
   byId('winner-dialog').showModal();
