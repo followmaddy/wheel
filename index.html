@@ -506,9 +506,9 @@ byId('results-open').onclick = () => {
 byId('share-results').onclick = async () => {
   const winner = state.players.find(player => player.id === state.winner);
   if (!winner) return;
-  const lines = finalStandings(winner).map(({place,player}) =>
-    (place === null ? '—' : place + '.') + ' ' + player.name + ' · выпадений: ' + (player.hits ?? 0));
-  const summary = ['Итоги игры «Колесо Фортуны»','Всего прокрутов: ' + state.spins,...lines].join('\n');
+  const summary = finalStandings(winner)
+    .map(({place,player}) => (place === null ? '—' : place + '.') + ' ' + player.name)
+    .join('\n');
   try {
     await navigator.clipboard.writeText(summary);
     byId('share-status').textContent = 'Итоги скопированы.';
