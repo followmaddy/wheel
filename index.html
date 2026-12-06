@@ -179,8 +179,9 @@ function showResults(player) {
   rows.replaceChildren();
   for (const {place,player:item} of finalStandings(player)) {
     const row = element('li');
-    row.append(element('strong',place ?? '—'),element('span',item.name + (place === null ? ' · порядок выбывания неизвестен' : '')),
-      element('span','Жизней изначально: ' + item.initialLives,'place-lives'));
+    const lives = element('span',item.initialLives + ' 💗','place-lives');
+    lives.setAttribute('aria-label','Жизней изначально: ' + item.initialLives);
+    row.append(element('strong',place ?? '—'),element('span',item.name + (place === null ? ' · порядок выбывания неизвестен' : '')),lives);
     rows.append(row);
   }
   byId('winner-dialog').showModal();
