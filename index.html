@@ -16,16 +16,10 @@ main{max-width:1160px}.intro{text-align:center;margin:30px 0 24px}.intro h1{font
 #players .highlighted{padding-inline:7px}
 .highlighted .heart-spent:first-of-type,.highlighted .heart-live+.heart-spent{animation:spend-heart .75s ease-out both}
 @keyframes spend-heart{from{filter:none;opacity:1;transform:scale(1.17)}to{filter:grayscale(.85) brightness(.53);opacity:.64;transform:scale(1)}}
-.stream .side,.stream #backup-open,.stream .intro p{display:none}
-.stream .layout{display:block}
-.stream .game{margin:auto;max-width:900px}
-.stream .stage{padding-block:14px}
-.stream .wheel-wrap{width:min(100%,65vh,700px)}
-.stream #status{font-size:clamp(17px,3vw,26px)}
 @media(prefers-reduced-motion:reduce){.highlighted .heart-spent{animation:none!important}}
 </style></head>
 <body><main><div class="intro"><h1><span aria-hidden="true">🎡</span> Колесо фортуны</h1><p>Крутите колесо. Выпавший игрок теряет жизнь. Последний оставшийся побеждает.</p></div>
-<div class="view-actions"><button id="backup-open" type="button" class="secondary">Резервная копия</button><button id="stream" type="button" class="secondary" aria-pressed="false">Режим для стрима</button></div><div class="layout"><section class="card game"><div class="stage"><div class="wheel-wrap"><canvas id="wheel" width="960" height="960" aria-label="Колесо участников"></canvas><div class="pointer"></div><div class="hub">✦</div></div></div><form id="spin-form"><button id="spin" class="primary">🎯 Крутить колесо</button><button id="auto" type="button" class="secondary" aria-pressed="false">Автопрокрут</button><button id="undo" type="button" class="secondary">Отменить прокрут</button></form><p id="status" role="status"></p><span id="active" class="pill"></span></section>
+<div class="view-actions"><button id="backup-open" type="button" class="secondary">Резервная копия</button></div><div class="layout"><section class="card game"><div class="stage"><div class="wheel-wrap"><canvas id="wheel" width="960" height="960" aria-label="Колесо участников"></canvas><div class="pointer"></div><div class="hub">✦</div></div></div><form id="spin-form"><button id="spin" class="primary">🎯 Крутить колесо</button><button id="auto" type="button" class="secondary" aria-pressed="false">Автопрокрут</button><button id="undo" type="button" class="secondary">Отменить прокрут</button></form><p id="status" role="status"></p><span id="active" class="pill"></span></section>
 <div class="side"><section class="card panel roster"><div class="panel-head"><h2>👥 Участники <span id="count" class="pill"></span></h2><button id="import-open" class="secondary">Импорт</button></div><form id="add-form"><label>Имя игрока<input id="name" placeholder="Например, Алексей" maxlength="60" required></label><label>Жизни<input id="lives" type="number" min="1" max="9999" value="3" required></label><button class="primary add">+ Добавить игрока</button></form><label class="duration">⏱ Длительность прокрута <span><input id="duration" form="spin-form" type="number" min="0.5" max="60" step="0.1" required> сек.</span></label><label class="duration">Пауза автопрокрута <span><input id="auto-pause" type="number" min="0" max="60" step="0.1" required> сек.</span></label><h3 class="list-title">Список игроков</h3><ul id="players"></ul><div class="roster-actions"><button id="restart" class="secondary">↻ Новый раунд</button><button id="delete-all" type="button" class="secondary danger">Удалить всех</button></div></section>
 <section class="card panel history"><div class="panel-head"><h2 id="history-heading" tabindex="-1">📜 История жизней</h2><span id="history-count" class="pill"></span></div><ol id="history"></ol><button id="clear-history" type="button" class="secondary">Очистить историю</button></section></div></div></main>
 <dialog id="import-dialog"><form id="import-form"><h2>Импорт игроков</h2><p>По одному игроку на строку. Укажите имя и число жизней через пробел.</p><textarea id="import-list" rows="6" placeholder="Алиса 3&#10;Борис 5&#10;Анна Мария 2" required></textarea><p class="error" id="import-error" role="alert"></p><div class="actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Добавить игроков</button></div></form></dialog>
@@ -425,11 +419,6 @@ byId('undo').onclick = () => {
   lastSpin = null;
   save();
   render('Прокрут отменён. Жизнь возвращена: ' + player.name + '.');
-};
-byId('stream').onclick = () => {
-  const enabled = document.body.classList.toggle('stream');
-  byId('stream').textContent = enabled ? 'Выйти из режима стрима' : 'Режим для стрима';
-  byId('stream').setAttribute('aria-pressed',String(enabled));
 };
 byId('backup-open').onclick = () => {
   byId('backup-form').reset();
