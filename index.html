@@ -19,19 +19,21 @@ main{max-width:1160px}.intro{text-align:center;margin:30px 0 24px}.intro h1{font
 @media(prefers-reduced-motion:reduce){.highlighted .heart-spent{animation:none!important}}
 
 #results-open{margin:12px auto 0}#results-open:not([hidden]){display:block}.places-title{margin:19px 0 8px;font-size:16px}#final-places{max-height:min(28vh,240px);text-align:left}#final-places li{display:grid;grid-template-columns:32px 1fr;gap:8px;align-items:center;padding:8px;border-top:1px solid var(--line);overflow-wrap:anywhere}#final-places strong{color:#ffd36b;text-align:center}.winner{max-height:calc(100dvh - 28px);overflow:auto}
+
+#delete-player-open{margin-top:13px;width:100%}#delete-player-name{overflow-wrap:anywhere}#final-places li{grid-template-columns:26px minmax(0,1fr) auto}.place-hits{font-size:13px;color:var(--muted)}.result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}.winner .result-actions button{margin:0}#final-spins{margin:0 0 7px}#share-status:empty,#share-text[hidden]{display:none}
 </style></head>
 <body><main><div class="intro"><h1><span aria-hidden="true">🎡</span> Колесо фортуны</h1><p>Крутите колесо. Выпавший игрок теряет жизнь. Последний оставшийся побеждает.</p></div>
 <div class="view-actions"><button id="backup-open" type="button" class="secondary">Резервная копия</button></div><div class="layout"><section class="card game"><div class="stage"><div class="wheel-wrap"><canvas id="wheel" width="960" height="960" aria-label="Колесо участников"></canvas><div class="pointer"></div><div class="hub">✦</div></div></div><form id="spin-form"><button id="spin" class="primary">🎯 Крутить колесо</button><button id="auto" type="button" class="secondary" aria-pressed="false">Автопрокрут</button><button id="undo" type="button" class="secondary">Отменить прокрут</button></form><p id="status" role="status"></p><span id="active" class="pill"></span><button id="results-open" type="button" class="secondary" hidden>Итоги игры</button></section>
 <div class="side"><section class="card panel roster"><div class="panel-head"><h2>👥 Участники <span id="count" class="pill"></span></h2><button id="import-open" class="secondary">Импорт</button></div><form id="add-form"><label>Имя игрока<input id="name" placeholder="Например, Алексей" maxlength="60" required></label><label>Жизни<input id="lives" type="number" min="1" max="9999" value="3" required></label><button class="primary add">+ Добавить игрока</button></form><label class="duration">⏱ Длительность прокрута <span><input id="duration" form="spin-form" type="number" min="0.5" max="60" step="0.1" required> сек.</span></label><label class="duration">Пауза автопрокрута <span><input id="auto-pause" type="number" min="0" max="60" step="0.1" required> сек.</span></label><h3 class="list-title">Список игроков</h3><ul id="players"></ul><div class="roster-actions"><button id="restart" class="secondary">↻ Новый раунд</button><button id="delete-all" type="button" class="secondary danger">Удалить всех</button></div></section>
 <section class="card panel history"><div class="panel-head"><h2 id="history-heading" tabindex="-1">📜 История жизней</h2><span id="history-count" class="pill"></span></div><ol id="history"></ol><button id="clear-history" type="button" class="secondary">Очистить историю</button></section></div></div></main>
 <dialog id="import-dialog"><form id="import-form"><h2>Импорт игроков</h2><p>По одному игроку на строку. Укажите имя и число жизней через пробел.</p><textarea id="import-list" rows="6" placeholder="Алиса 3&#10;Борис 5&#10;Анна Мария 2" required></textarea><p class="error" id="import-error" role="alert"></p><div class="actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Добавить игроков</button></div></form></dialog>
-<dialog id="edit-dialog"><form id="edit-form"><h2>Редактировать игрока</h2><label>Имя<input id="edit-name" maxlength="60" required></label><label>Оставшиеся жизни<input id="edit-lives" type="number" min="0" max="9999" required></label><div class="actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
-<dialog id="restart-dialog"><form id="restart-form"><h2>Начать новый раунд?</h2><p>Все игроки вернутся с исходным количеством жизней. История сохранится.</p><div class="actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Начать раунд</button></div></form></dialog>
-<dialog id="delete-dialog"><form id="delete-form"><h2>Удалить всех игроков?</h2><p>Список игроков и колесо очистятся. История жизней сохранится.</p><div class="actions"><button type="button" class="secondary" data-close autofocus>Отмена</button><button class="secondary danger">Удалить всех</button></div></form></dialog><dialog id="clear-history-dialog"><form id="clear-history-form"><h2>Очистить историю жизней?</h2><p>Все записи истории будут удалены.</p><div class="actions"><button type="button" class="secondary" data-close autofocus>Отмена</button><button class="secondary danger">Очистить историю</button></div></form></dialog><dialog id="backup-dialog" aria-labelledby="backup-heading"><form id="backup-form"><h2 id="backup-heading">Резервная копия игры</h2><p>Сохраните игроков, жизни, настройки и историю в JSON-файл. Восстановление заменит текущую игру.</p><div class="actions"><button id="backup-export" type="button" class="secondary">Скачать копию</button></div><label>Выберите файл копии<input id="backup-file" type="file" accept=".json,application/json" required></label><p class="error" id="backup-error" role="alert"></p><div class="actions"><button type="button" class="secondary" data-close>Закрыть</button><button class="primary">Восстановить игру</button></div></form></dialog><dialog id="winner-dialog" class="winner" aria-labelledby="winner-heading"><div class="confetti" aria-hidden="true"></div><div class="trophy" aria-hidden="true">🏆</div><h2 id="winner-heading">Победитель!</h2><p id="winner-name"></p><p id="winner-lives"></p><h3 class="places-title">Итоговые места</h3><ol id="final-places" aria-label="Итоговые места"></ol><button class="primary" data-close>Отлично!</button></dialog><script>'use strict';
+<dialog id="edit-dialog"><form id="edit-form"><h2>Редактировать игрока</h2><label>Имя<input id="edit-name" maxlength="60" required></label><label>Оставшиеся жизни<input id="edit-lives" type="number" min="0" max="9999" required></label><div class="actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Сохранить</button></div><button id="delete-player-open" type="button" class="secondary danger">Удалить игрока</button></form></dialog>
+<dialog id="delete-player-dialog" aria-labelledby="delete-player-heading"><form id="delete-player-form"><h2 id="delete-player-heading">Удалить игрока?</h2><p id="delete-player-name"></p><div class="actions"><button type="button" class="secondary" data-close autofocus>Отмена</button><button class="secondary danger">Удалить игрока</button></div></form></dialog><dialog id="restart-dialog"><form id="restart-form"><h2>Начать новый раунд?</h2><p>Все игроки вернутся с исходным количеством жизней. История сохранится.</p><div class="actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Начать раунд</button></div></form></dialog>
+<dialog id="delete-dialog"><form id="delete-form"><h2>Удалить всех игроков?</h2><p>Список игроков и колесо очистятся. История жизней сохранится.</p><div class="actions"><button type="button" class="secondary" data-close autofocus>Отмена</button><button class="secondary danger">Удалить всех</button></div></form></dialog><dialog id="clear-history-dialog"><form id="clear-history-form"><h2>Очистить историю жизней?</h2><p>Все записи истории будут удалены.</p><div class="actions"><button type="button" class="secondary" data-close autofocus>Отмена</button><button class="secondary danger">Очистить историю</button></div></form></dialog><dialog id="backup-dialog" aria-labelledby="backup-heading"><form id="backup-form"><h2 id="backup-heading">Резервная копия игры</h2><p>Сохраните игроков, жизни, настройки и историю в JSON-файл. Восстановление заменит текущую игру.</p><div class="actions"><button id="backup-export" type="button" class="secondary">Скачать копию</button></div><label>Выберите файл копии<input id="backup-file" type="file" accept=".json,application/json" required></label><p class="error" id="backup-error" role="alert"></p><div class="actions"><button type="button" class="secondary" data-close>Закрыть</button><button class="primary">Восстановить игру</button></div></form></dialog><dialog id="winner-dialog" class="winner" aria-labelledby="winner-heading"><div class="confetti" aria-hidden="true"></div><div class="trophy" aria-hidden="true">🏆</div><h2 id="winner-heading">Победитель!</h2><p id="winner-name"></p><p id="winner-lives"></p><h3 class="places-title">Итоговые места</h3><p id="final-spins"></p><ol id="final-places" aria-label="Итоговые места"></ol><div class="result-actions"><button id="share-results" type="button" class="secondary">Поделиться итогами</button><button class="primary" data-close>Отлично!</button></div><p id="share-status" role="status"></p><textarea id="share-text" rows="5" aria-label="Итоги для копирования" readonly hidden></textarea></dialog><script>'use strict';
 const byId = id => document.getElementById(id);
 const colors = ['#713cdb','#a62669','#315cb8','#167468','#8727ad','#a64925','#414197','#982b4a'];
 const key = 'fortune-lives-v1';
-const initial = () => ({players:[], history:[], round:1, duration:5, autoPause:3, winner:null, nextId:1, eliminated:[]});
+const initial = () => ({players:[], history:[], round:1, duration:5, autoPause:3, winner:null, nextId:1, eliminated:[], spins:0});
 let state = initial();
 try { state = {...state, ...JSON.parse(localStorage.getItem(key))}; } catch {}
 let rotation = 0;
@@ -151,27 +153,30 @@ function recordElimination(player, previousLives) {
     state.eliminated = state.eliminated.filter(id => id !== player.id);
   }
 }
-function showResults(player) {
-  byId('winner-name').textContent = player.name;
-  byId('winner-lives').textContent = 'Оставшиеся жизни: ' + player.lives;
-  const rows = byId('final-places');
-  rows.replaceChildren();
+function finalStandings(player) {
   const eliminated = new Map(state.players.filter(item => !item.lives).map(item => [item.id,item]));
-  const winnerRow = element('li');
-  winnerRow.append(element('strong','1'),element('span',player.name));
-  rows.append(winnerRow);
-  let place = 2;
+  const standings = [{place:1,player}];
   for (const id of [...state.eliminated].reverse()) {
     const item = eliminated.get(id);
     if (!item) continue;
-    const row = element('li');
-    row.append(element('strong',String(place++)),element('span',item.name));
-    rows.append(row);
+    standings.push({place:standings.length + 1,player:item});
     eliminated.delete(id);
   }
-  for (const item of eliminated.values()) {
+  for (const item of eliminated.values()) standings.push({place:null,player:item});
+  return standings;
+}
+function showResults(player) {
+  byId('winner-name').textContent = player.name;
+  byId('winner-lives').textContent = 'Оставшиеся жизни: ' + player.lives;
+  byId('final-spins').textContent = 'Всего прокрутов: ' + state.spins;
+  byId('share-status').textContent = '';
+  byId('share-text').hidden = true;
+  const rows = byId('final-places');
+  rows.replaceChildren();
+  for (const {place,player:item} of finalStandings(player)) {
     const row = element('li');
-    row.append(element('strong','—'),element('span',item.name + ' · порядок выбывания неизвестен'));
+    row.append(element('strong',place ?? '—'),element('span',item.name + (place === null ? ' · порядок выбывания неизвестен' : '')),
+      element('span','Выпадений: ' + (item.hits ?? 0),'place-hits'));
     rows.append(row);
   }
   byId('winner-dialog').showModal();
@@ -202,7 +207,7 @@ function render(message, wheelPlayers) {
   byId('active').textContent = 'В игре: ' + remaining.length;
   byId('count').textContent = state.players.length;
   byId('history-count').textContent = state.history.length;
-  byId('status').textContent = message || (winner ? 'Победитель — ' + winner.name : remaining.length < 2 ? 'Для прокрута нужны хотя бы два игрока.' : 'Раунд ' + state.round + ' · Колесо готово');
+  byId('status').textContent = message || (winner ? 'Победитель — ' + winner.name : remaining.length < 2 ? 'Для прокрута нужны хотя бы два игрока.' : remaining.length === 2 ? 'Финал: запустите колесо вручную.' : 'Раунд ' + state.round + ' · Колесо готово');
   const locked = spinning || auto;
   byId('results-open').hidden = !winner || spinning;
   const controls = document.querySelectorAll('#add-form input,#add-form button,#import-open,#duration,#auto-pause,#backup-open');
@@ -212,7 +217,7 @@ function render(message, wheelPlayers) {
   byId('clear-history').disabled = locked || !state.history.length;
   byId('undo').disabled = locked || !lastSpin;
   byId('spin').disabled = locked || remaining.length < 2 || !!winner;
-  byId('auto').disabled = !auto && (spinning || remaining.length < 2 || !!winner);
+  byId('auto').disabled = !auto && (spinning || remaining.length < 3 || !!winner);
   byId('auto').textContent = auto ? 'Остановить автопрокрут' : 'Автопрокрут';
   byId('auto').setAttribute('aria-pressed', String(auto));
   const list = byId('players');
@@ -335,6 +340,29 @@ attachForm('edit-form', () => {
   render();
   if (winner) announce(winner);
 });
+byId('delete-player-open').onclick = () => {
+  const player = state.players.find(item => item.id === editing);
+  if (!player) return;
+  byId('delete-player-name').textContent = player.name;
+  byId('delete-player-dialog').showModal();
+};
+attachForm('delete-player-form', () => {
+  const player = state.players.find(item => item.id === editing);
+  if (!player) return;
+  const previousCount = active().length;
+  lastSpin = null;
+  state.players = state.players.filter(item => item.id !== player.id);
+  state.eliminated = state.eliminated.filter(id => id !== player.id);
+  if (state.winner === player.id) state.winner = null;
+  log(player.name,'Удалён из игры');
+  const winner = finishIfNeeded(previousCount);
+  byId('delete-player-dialog').close();
+  byId('edit-dialog').close();
+  save();
+  render();
+  if (winner) announce(winner);
+  else byId('name').focus();
+});
 byId('restart').onclick = () => byId('restart-dialog').showModal();
 byId('clear-history').onclick = () => byId('clear-history-dialog').showModal();
 attachForm('clear-history-form', () => {
@@ -351,6 +379,7 @@ attachForm('delete-form', () => {
   log('Все игроки удалены', 'Удалено игроков: ' + state.players.length);
   state.players = [];
   state.eliminated = [];
+  state.spins = 0;
   state.winner = null;
   rotation = 0;
   byId('delete-dialog').close();
@@ -362,11 +391,13 @@ attachForm('restart-form', () => {
   lastSpin = null;
   state.round++;
   state.eliminated = [];
+  state.spins = 0;
   state.winner = null;
   rotation = 0;
   state.players.forEach(player => {
     const previous = player.lives;
     player.lives = player.initialLives;
+    player.hits = 0;
     delete player.lifeDisplayTotal;
     if (previous !== player.lives) log(player.name,'Жизни: ' + previous + ' → ' + player.lives);
   });
@@ -402,13 +433,16 @@ function spin() {
     }
     const before = player.lives;
     player.lives--;
+    player.hits = (player.hits ?? 0) + 1;
+    state.spins++;
     recordElimination(player,before);
     log(player.name,'Жизни: ' + before + ' → ' + player.lives + (player.lives ? '' : ' · Выбыл'));
     rotation %= tau;
     const winner = finishIfNeeded(players.length);
-    if (winner) stopAuto();
+    const pausedForFinal = auto && active().length === 2;
+    if (winner || pausedForFinal) stopAuto();
     highlighted = player.id;
-    const message = player.name + (player.lives ? ' теряет жизнь. Осталось: ' + player.lives : ' выбывает из колеса.') + (winner ? ' Победитель — ' + winner.name + '.' : '');
+    const message = player.name + (player.lives ? ' теряет жизнь. Осталось: ' + player.lives : ' выбывает из колеса.') + (winner ? ' Победитель — ' + winner.name + '.' : '') + (pausedForFinal ? ' Финал: запустите колесо вручную.' : '');
     save();
     render(message, players);
     setTimeout(() => {
@@ -439,7 +473,7 @@ byId('auto').onclick = () => {
     } else render(byId('status').textContent);
     return;
   }
-  if (!byId('duration').reportValidity() || !byId('auto-pause').reportValidity()) return;
+  if (active().length < 3 || !byId('duration').reportValidity() || !byId('auto-pause').reportValidity()) return;
   state.duration = byId('duration').valueAsNumber;
   state.autoPause = byId('auto-pause').valueAsNumber;
   auto = true;
@@ -450,6 +484,8 @@ byId('undo').onclick = () => {
   const player = state.players.find(item => item.id === lastSpin.playerId);
   const before = player.lives;
   player.lives = lastSpin.lives;
+  player.hits--;
+  state.spins--;
   recordElimination(player,before);
   state.winner = null;
   state.history.splice(0,state.history.length - lastSpin.historyLength);
@@ -466,6 +502,23 @@ byId('backup-open').onclick = () => {
 byId('results-open').onclick = () => {
   const winner = state.players.find(player => player.id === state.winner);
   if (winner) showResults(winner);
+};
+byId('share-results').onclick = async () => {
+  const winner = state.players.find(player => player.id === state.winner);
+  if (!winner) return;
+  const lines = finalStandings(winner).map(({place,player}) =>
+    (place === null ? '—' : place + '.') + ' ' + player.name + ' · выпадений: ' + (player.hits ?? 0));
+  const summary = ['Итоги игры «Колесо Фортуны»','Всего прокрутов: ' + state.spins,...lines].join('\n');
+  try {
+    await navigator.clipboard.writeText(summary);
+    byId('share-status').textContent = 'Итоги скопированы.';
+  } catch {
+    const box = byId('share-text');
+    box.value = summary;
+    box.hidden = false;
+    box.select();
+    byId('share-status').textContent = 'Скопируйте выделенный текст.';
+  }
 };
 byId('backup-export').onclick = () => {
   const file = new Blob([JSON.stringify({version:1,game:state},null,2)],{type:'application/json'});
@@ -487,7 +540,7 @@ function readBackup(backup) {
   for (const player of game.players) {
     if (!player || !int(player.id,1,game.nextId - 1) || ids.has(player.id) ||
         typeof player.name !== 'string' || !player.name.trim() || player.name.length > 60 ||
-        !int(player.lives,0,9999) || !int(player.initialLives,1,9999) ||
+        !int(player.lives,0,9999) || !int(player.initialLives,1,9999) || !int(player.hits ?? 0,0) ||
         (player.lifeDisplayTotal !== undefined && !int(player.lifeDisplayTotal,0,9999))) return null;
     ids.add(player.id);
   }
@@ -497,10 +550,10 @@ function readBackup(backup) {
       !int(entry.time,0,8640000000000000) || !int(entry.round,1,game.round))) return null;
   const eliminated = game.eliminated ?? [];
   const outIds = new Set(game.players.filter(player => !player.lives).map(player => player.id));
-  if (!Array.isArray(eliminated) || eliminated.some(id => !outIds.has(id)) ||
+  if (!int(game.spins ?? 0,0) || !Array.isArray(eliminated) || eliminated.some(id => !outIds.has(id)) ||
       new Set(eliminated).size !== eliminated.length) return null;
   return {players:game.players, history:game.history, round:game.round, duration:game.duration,
-    autoPause:game.autoPause, winner:game.winner, nextId:game.nextId, eliminated};
+    autoPause:game.autoPause, winner:game.winner, nextId:game.nextId, eliminated, spins:game.spins ?? 0};
 }
 attachForm('backup-form', async event => {
   const dialog = byId('backup-dialog');
