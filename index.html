@@ -66,10 +66,10 @@ function element(tag, value, className) {
   if (className) node.className = className;
   return node;
 }
-function lifeDisplay(player) {
-  const total = Math.max(player.initialLives, player.lifeDisplayTotal ?? 0, player.lives);
+function lifeDisplay(player, showSpent = true) {
+  const total = showSpent ? Math.max(player.initialLives, player.lifeDisplayTotal ?? 0, player.lives) : player.lives;
   const hearts = element('span', undefined, 'hearts');
-  hearts.setAttribute('aria-label', 'Осталось жизней: ' + player.lives + ' из ' + total);
+  hearts.setAttribute('aria-label', 'Осталось жизней: ' + player.lives + (showSpent ? ' из ' + total : ''));
   const icons = element('span', undefined, 'heart-icons');
   icons.setAttribute('aria-hidden', 'true');
   const spent = total - player.lives;
@@ -230,7 +230,7 @@ function render(message, wheelPlayers) {
     remaining.forEach((player,index) => {
       if (index) finalPlayers.append(element('span','против','final-versus'));
       const finalist = element('div',undefined,'final-player');
-      finalist.append(element('strong',player.name),lifeDisplay(player));
+      finalist.append(element('strong',player.name),lifeDisplay(player,false));
       finalPlayers.append(finalist);
     });
   }
