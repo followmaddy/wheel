@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Колесо Фортуны с жизнями, историей раундов и импортом игроков"><title>Колесо Фортуны</title><style>:root{color-scheme:light;--ink:#221a38;--muted:#675e78;--purple:#6938db;--line:#e9e3f2;--bg:#f7f4fc;--pink:#c32c68;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid var(--line)}.top,main{max-width:1220px;margin:auto;padding-inline:30px}.top{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;display:flex;align-items:center;gap:10px}.brand span{background:var(--purple);color:white;border-radius:11px;width:34px;height:34px;display:grid;place-items:center;font-size:21px}.intro{margin:35px 0 26px}.intro h1{font-size:clamp(36px,6vw,64px);line-height:1;letter-spacing:-.06em;margin:0 0 14px}.intro h1 span{color:var(--purple)}p{color:var(--muted);line-height:1.55;margin:0}.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start;padding-bottom:30px}.side{display:grid;gap:20px;min-width:0}.card{background:white;border:1px solid var(--line);border-radius:24px;box-shadow:0 8px 26px #35205b08;min-width:0}.game,.panel{padding:22px}.game-head,.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px}h2{font-size:21px;letter-spacing:-.035em;margin:0}h2 .pill{vertical-align:middle;margin-left:4px}.pill{display:inline-block;background:#f0e9ff;color:#5725be;border-radius:20px;padding:5px 10px;font-size:14px;font-weight:700;white-space:nowrap}.stage{display:grid;place-items:center;margin-top:16px;border:1px solid #efe8fb;border-radius:18px;padding:24px 18px 20px;background:radial-gradient(circle,#ece1ff,#f8f4ff 72%)}.wheel-wrap{position:relative;width:min(100%,416px);aspect-ratio:1}.wheel-wrap canvas{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 10px 24px #391c6e38}.pointer{position:absolute;left:50%;top:-9px;translate:-50%;width:32px;height:38px;clip-path:polygon(0 0,100% 0,50% 100%);background:#241141}.hub{position:absolute;left:50%;top:50%;translate:-50% -50%;width:15%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--purple);font-size:clamp(19px,4vw,36px);box-shadow:0 2px 14px #2c105a50}#status{text-align:center;margin:10px 0;min-height:26px}#spin-form{display:grid;grid-template-columns:auto 1fr;gap:12px}.duration{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650}.duration span{white-space:nowrap}button,input,textarea{font:inherit;border-radius:10px}button{cursor:pointer;border:1px solid transparent;padding:9px 13px;font-weight:700;min-height:40px}button:disabled,input:disabled{opacity:.55;cursor:default}.primary{background:var(--purple);color:#fff}.primary:hover:not(:disabled){background:#5424c4}.secondary{background:#f5efff;color:#5128a0;border-color:#ebe0ff}.secondary:hover:not(:disabled){background:#eee3ff}input,textarea{border:1px solid #ded5eb;background:#fcfaff;padding:9px 10px;color:var(--ink);min-width:0}#duration{width:63px}#add-form{display:grid;grid-template-columns:1fr 62px 42px;gap:8px;margin:16px 0 6px}.add{font-size:22px;padding:2px}ul,ol{list-style:none;padding:0;margin:0;max-height:365px;overflow:auto}li{min-width:0}#players li,#history li{border-bottom:1px solid var(--line);padding:11px 0}#players li:last-child,#history li:last-child{border-bottom:0}.player{display:grid;grid-template-columns:auto 1fr auto auto;gap:9px;align-items:center}.player-name{overflow-wrap:anywhere;font-weight:700}.swatch{width:12px;height:12px;border-radius:50%}.hearts{white-space:nowrap;color:var(--pink);font-weight:800}.out{color:var(--muted)}.out .swatch{background:#b4a9c2!important}.out .hearts{color:var(--muted)}.edit{padding:4px 8px;min-height:34px}.history #history{margin-top:8px;max-height:260px}.entry{display:flex;justify-content:space-between;gap:8px;overflow-wrap:anywhere}.entry time{font-size:13px;color:var(--muted);white-space:nowrap}.entry small{display:block;color:var(--muted);font-size:14px;margin-top:3px}.empty{color:var(--muted)}dialog{width:min(calc(100% - 32px),440px);padding:26px;border:1px solid var(--line);border-radius:22px;color:var(--ink);box-shadow:0 18px 80px #23104360}dialog::backdrop{background:#1c112b85}dialog p,dialog label,dialog textarea{margin-top:12px}dialog label,dialog input,dialog textarea{display:block;width:100%}dialog label input{margin-top:5px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.error{color:#aa164a}.error:empty{display:none}.winner{text-align:center;background:radial-gradient(ellipse at top,#f3e7ff,#fff 68%);overflow:hidden}.trophy{font-size:64px}.winner h2{font-size:36px}.winner #winner-name{font-size:26px;font-weight:800;color:var(--purple);overflow-wrap:anywhere}.winner button{margin-top:18px}.confetti{position:absolute;inset:0;pointer-events:none}.confetti i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:fall 1.6s ease-out both}@keyframes fall{to{transform:translateY(400px) rotate(400deg);opacity:0}}@media(prefers-reduced-motion:reduce){.confetti{display:none}}@media(max-width:820px){.layout{grid-template-columns:1fr}.top,main{padding-inline:16px}}@media(max-width:445px){.game,.panel{padding:15px}#spin-form{grid-template-columns:1fr}.duration{justify-content:space-between}.panel-head h2{font-size:18px}.top button{font-size:14px}}
+
+:root{color-scheme:dark;--ink:#faf7ff;--muted:#c9bde2;--purple:#8054eb;--line:#ffffff20;--bg:#131122;--pink:#ff648a;background:radial-gradient(ellipse at 48% 0%,#3b2b65 0%,#211a3a 36%,#131122 85%);min-height:100%}
+main{max-width:1160px}.intro{text-align:center;margin:30px 0 24px}.intro h1{font-size:clamp(34px,5.5vw,47px);letter-spacing:-.025em;margin-bottom:12px}.intro h1 span{color:#ffce66;margin-right:8px}.layout{grid-template-columns:1.22fr 1fr;gap:22px}.side{display:contents}.card{background:#ffffff0b;border-color:var(--line);border-radius:20px;box-shadow:0 12px 30px #0906171c}.game,.panel{padding:20px}.history{grid-column:1/-1}.stage{background:transparent;border:0;margin:0;padding:24px 0}.wheel-wrap{width:min(100%,440px)}.wheel-wrap canvas{box-shadow:0 18px 34px #0e0b235c}.pointer{top:-13px;background:#ffce61;width:30px;height:29px;filter:drop-shadow(0 3px 4px #251747)}.hub{background:#171329;color:#ffd36b;border:3px solid #fff;font-size:clamp(17px,3vw,26px);width:17%}.primary{background:linear-gradient(110deg,#9a75ff,#7046e4);color:#fff}.primary:hover:not(:disabled){background:linear-gradient(110deg,#a68aff,#8459ef)}.secondary{background:#ffffff12;color:var(--ink);border-color:#ffffff12}.secondary:hover:not(:disabled){background:#ffffff21}.pill{background:#9e76ff27;color:#e3d6ff}.pill#active{display:table;margin:10px auto 0}#spin-form{display:flex;justify-content:center;margin:8px 0 19px}#spin,#spin:hover:not(:disabled){background:linear-gradient(110deg,#ffdf74,#ffa44f);color:#21162e;padding:12px 28px;min-height:50px;box-shadow:0 5px 24px #ffae5230}#status{background:#a681ff15;border:1px solid #aa84ff55;border-radius:13px;padding:13px;margin:0;color:var(--ink);font-weight:650}input,textarea{background:#171429;border-color:#ffffff23;color:var(--ink)}input::placeholder,textarea::placeholder{color:#ac9dbf}#add-form{grid-template-columns:minmax(0,1fr) minmax(75px,29%);gap:10px;margin:17px 0 14px}#add-form label{display:grid;gap:5px;font-size:14px;color:var(--muted)}#add-form label input{width:100%}#add-form button{grid-column:1/-1;font-size:16px;padding:9px 13px}.duration{display:grid;gap:5px;margin-bottom:14px;color:var(--muted)}.duration span{display:flex;align-items:center;gap:9px}#duration{width:100%}.list-title{font-size:15px;margin-top:18px}.roster #restart{margin-top:13px;width:100%}#players li,#history li{border-color:#ffffff15}.history #history{margin-top:13px}.history #history li{border:1px solid #ffffff14;border-left:3px solid #a178ff;background:#ffffff06;border-radius:10px;padding:11px 12px;margin-bottom:7px}.out .hearts,.out{color:var(--muted)}dialog{background:#27203f;border-color:#ffffff2e;color:var(--ink)}.winner{background:radial-gradient(ellipse at top,#573585,#241c37 75%)}.winner #winner-name{color:#ffd36b}:focus-visible{outline:2px solid #ffd36b;outline-offset:3px}@media(max-width:820px){.layout{grid-template-columns:1fr}.intro{margin-top:24px}.wheel-wrap{width:min(100%,410px)}}@media(max-width:445px){.game,.panel{padding:15px}.stage{padding-top:20px}.entry{flex-wrap:wrap}}
+
+.hearts{display:inline-flex;align-items:center;justify-content:flex-end;gap:7px;line-height:1.15;font-size:14px}.heart-icons{display:inline-flex;align-items:center;gap:3px;letter-spacing:1px}.heart-live{color:#ff658b}.heart-spent{filter:grayscale(.85) brightness(.53);opacity:.64}.heart-count{letter-spacing:normal;color:var(--ink)}.out .heart-count{color:var(--muted)}
+
+.roster-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.roster .roster-actions #restart{margin:0}.secondary.danger{background:#ff4d8722;color:#ffafc8;border-color:#ff4d8730}.secondary.danger:hover:not(:disabled){background:#ff4d873d}
+
+#clear-history{width:100%;margin-top:13px}
+
+.view-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:-8px 0 17px}
+#spin-form{flex-wrap:wrap;align-items:center}
+.highlighted{background:#ffcf6530;border-radius:8px;box-shadow:inset 3px 0 #ffdb70}
+#players .highlighted{padding-inline:7px}
+.highlighted .heart-spent:first-of-type,.highlighted .heart-live+.heart-spent{animation:spend-heart .75s ease-out both}
+@keyframes spend-heart{from{filter:none;opacity:1;transform:scale(1.17)}to{filter:grayscale(.85) brightness(.53);opacity:.64;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.highlighted .heart-spent{animation:none!important}}
+
+#results-open{margin:12px auto 0}#results-open:not([hidden]){display:block}.places-title{margin:19px 0 8px;font-size:16px}#final-places{max-height:min(28vh,240px);text-align:left}#final-places li{display:grid;grid-template-columns:32px 1fr;gap:8px;align-items:center;padding:8px;border-top:1px solid var(--line);overflow-wrap:anywhere}#final-places strong{color:#ffd36b;text-align:center}.winner{max-height:calc(100dvh - 28px);overflow:auto}
+
+#delete-player-open{margin-top:13px;width:100%}#delete-player-name{overflow-wrap:anywhere}#final-places li{grid-template-columns:26px minmax(0,1fr) auto}.place-lives{font-size:13px;color:var(--muted)}.result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}.winner .result-actions button{margin:0}#final-spins{margin:0 0 7px}#share-status:empty,#share-text[hidden]{display:none}
+
+.timing-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.timing-controls .duration{align-content:space-between;margin:0}.timing-controls input{width:100%;min-width:0}.timing-controls .duration span{gap:6px}
+
+.final-card{margin:0 0 15px;padding:14px;border:1px solid #aa84ff66;border-radius:14px;background:#a681ff15;text-align:center}.final-card h2{color:#ffd36b;margin-bottom:9px}.final-players{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-bottom:9px}.final-player{min-width:0;border-radius:8px;padding:8px;background:#17142990;overflow-wrap:anywhere}.final-player strong{display:block}.final-player .hearts{margin-top:5px;flex-wrap:wrap;justify-content:center;white-space:normal}.final-player .heart-icons{flex-wrap:wrap;justify-content:center}.final-versus,.final-card p{color:var(--muted);font-size:14px}
+
+#final-places .prize-place{background:#ffcf6514;border-radius:6px}.prize-medal{margin-inline-start:6px}
+
+#prize-fields{max-height:min(45vh,340px);overflow:auto;padding:0 4px 4px}#prize-fields label[hidden]{display:none}.prize-description{display:block;color:#ffdc91;font-size:13px;margin-top:3px;overflow-wrap:anywhere}
+
+:root{color-scheme:dark;--ink:#f7f5ff;--muted:#b7b3cd;--purple:#b19aff;--line:#39314f;--bg:#100e18;--pink:#ff8bae;font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 34% 4%,#302050 0%,transparent 42%),#100e18;min-height:100vh}
+main{width:min(1360px,100%);max-width:1360px;padding-inline:clamp(14px,3vw,40px)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.wordmark{font-weight:850;letter-spacing:.13em;color:#e3d8ff}.wordmark i{display:inline-grid;place-items:center;padding:6px 9px;margin-right:8px;font-style:normal;background:#b19aff;color:#171025;border-radius:8px}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:26px 0 22px}.intro h1{font-size:clamp(35px,5vw,62px);letter-spacing:-.055em}.intro p{max-width:56ch}.eyebrow{font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:#c9b8ff;margin-bottom:8px}
+.view-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin:0}.layout{grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);gap:16px}.side{gap:16px}
+.card{background:#1b1729;border:1px solid var(--line);border-radius:20px;box-shadow:none}.game,.panel{padding:clamp(13px,2vw,22px)}
+.game-head{margin:0 0 12px}.game-head h2{font-size:18px}.stage{margin-top:0;background:radial-gradient(ellipse,#412963,#211931 65%,#191527);border-color:#3a3150;padding:24px 12px 17px}
+.wheel-wrap{width:min(100%,410px,49vh);min-width:min(100%,210px)}.wheel-wrap canvas{box-shadow:0 0 55px #a88aff44}.pointer{width:26px;height:31px;background:#ffe18c;filter:drop-shadow(0 3px 4px #0f0920)}.hub{background:#221739;border:2px solid #d5c7ff;color:#e5d9ff}
+.pill{background:#32244b;color:#e0d4ff;font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#spin-form{grid-template-columns:1.55fr 1fr 1fr;margin-top:12px;gap:8px}
+button,input,textarea,select{font:inherit}button{border-radius:10px;font-weight:720;min-height:42px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #e4d7ff;outline-offset:2px}
+.primary{color:#171025;background:#bfabff}.primary:hover:not(:disabled){background:#d5c6ff;color:#171025}
+.secondary,.secondary:hover:not(:disabled){color:#e7ddff;background:#2b223e;border-color:#46385e}
+input,textarea{background:#15121f;color:#f7f5ff;border-color:#483a60;width:100%}input::placeholder,textarea::placeholder{color:#a7a0bb}
+#add-form{grid-template-columns:minmax(0,1fr) 64px;margin:12px 0;gap:8px}#add-form .add{grid-column:span 2;font-size:14px;padding:7px}.timing-controls{margin:10px 0}.timing-controls label{font-size:13px}.list-title{color:#d4cbeb}
+.player,.entry,.history,.empty{color:var(--ink)}#players li,#history li{border-color:var(--line)}.player.out{opacity:.68}
+#status{font-size:16px;color:#eee8fa;overflow-wrap:anywhere;min-height:24px}.game-foot{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.disclosure{margin:10px 0}.disclosure summary{cursor:pointer;color:#d7ccef;font-size:13px;padding:8px 0}
+#players{max-height:270px;scrollbar-color:#6b538e #221b30}.history details ol{margin-top:10px;max-height:240px}
+.twitch-card{background:linear-gradient(130deg,#2c1e49,#1c1729 75%)}.twitch-head{display:flex;gap:8px;justify-content:space-between;align-items:center}.twitch-head h2{font-size:17px}.twitch-card p{font-size:13px;overflow-wrap:anywhere;margin-top:7px}.twitch-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.twitch-actions button{flex:1}
+.twitch-card .state{color:#d6c6ff}.twitch-card[data-live="true"] .state{color:#b4edcf}.mono,code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}.subnote{font-size:13px}
+dialog{background:#1e182e;color:var(--ink);border:1px solid #52436a;max-width:min(560px,calc(100% - 24px));max-height:90dvh}dialog::backdrop{background:#0b0815bc}dialog form p,.error{overflow-wrap:anywhere}.error{color:#ffb5c8}
+.final-card,.final-player,.winner .prize-place{background:#2c2240;color:var(--ink);border-color:#5a4876}.final-card p,.winner p,.entry small,.prize-description,.place-lives{color:var(--muted)}.danger{color:#ffc0d1!important;border-color:#7b4560}
+body.clean .history,body.clean .twitch-card,body.clean .host-extra,body.clean .view-actions button:not(#clean){display:none}
+body.clean #players .edit{display:none}
+@media(min-width:1000px){body.clean .wheel-wrap{width:min(100%,480px,54vh)}}
+@media(max-width:850px){.intro{align-items:flex-start;flex-direction:column}.view-actions{justify-content:flex-start}.layout{grid-template-columns:1fr}.side{grid-row:auto}}
+@media(max-width:440px){.topbar{font-size:11px}.intro{margin-top:19px}.intro h1{font-size:34px}.intro p{font-size:13px}#spin-form{grid-template-columns:1fr 1fr}#spin{grid-column:span 2}.game-head h2{font-size:16px}}
+.intro{background:transparent;border:0}
+.side{display:grid;align-content:start}.intro{text-align:left}.game-head{justify-content:space-between}
+.roster-actions button{margin:0}.roster-actions{align-items:stretch}
+body.clean .roster{align-self:start}
+body.clean #add-form,body.clean .intro p,body.clean .list-title{display:none}
+body.clean .intro{margin:18px 0}.clean .wheel-wrap{width:min(100%,450px,46vh)}
+
+
+.theme-control{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px}
+.theme-select{padding:7px 8px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:#211a30;color:var(--ink);font-weight:700;max-width:145px}
+.theme-select:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.theme-control>span{color:var(--muted)}
+@media(max-width:450px){.theme-control>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+:root[data-theme=arcade]{--ink:#f3fff5;--muted:#bad9cf;--purple:#a0f4bd;--line:#386459;--bg:#0e2320;--pink:#ffae9f}
+[data-theme=arcade] body{background:repeating-linear-gradient(90deg,transparent 0 31px,#5bc38f0b 31px 32px),repeating-linear-gradient(0deg,#0d241f 0 31px,#294e42 31px 32px)}
+[data-theme=arcade] .topbar{border-color:var(--line)}
+[data-theme=arcade] .wordmark,[data-theme=arcade] .eyebrow{color:#a1ffc0}
+[data-theme=arcade] .wordmark i{background:#96f2ae;color:#0b2117;border-radius:4px}
+[data-theme=arcade] .intro h1,[data-theme=arcade] .game-head h2,[data-theme=arcade] .twitch-head h2{font-family:ui-monospace,"Cascadia Mono",monospace;letter-spacing:-.065em}
+[data-theme=arcade] .card{background:#102e27;border:1px solid #5b9b81;border-radius:9px;box-shadow:4px 4px 0 #071b14}
+[data-theme=arcade] .game{grid-row:1}
+[data-theme=arcade] .stage{background:repeating-linear-gradient(0deg,transparent 0 5px,#9ff4b80d 5px 6px),radial-gradient(circle,#305547,#0d2520 72%);border-color:#38695b;border-radius:8px}
+[data-theme=arcade] .wheel-wrap canvas{box-shadow:0 0 25px #67dba63a}
+[data-theme=arcade] .hub{background:#102d25;color:#a6f7bc;border-color:#a6f7bc;box-shadow:none}
+[data-theme=arcade] .pointer{background:#adffc6}
+[data-theme=arcade] .twitch-card{background:linear-gradient(145deg,#193c30,#102a24)}
+[data-theme=arcade] .twitch-card .state,[data-theme=arcade] .disclosure summary,[data-theme=arcade] .list-title{color:#c6ecd8}
+[data-theme=arcade] .pill{background:#254839;color:#e3fae9}
+[data-theme=arcade] .theme-select,[data-theme=arcade] .secondary,[data-theme=arcade] .secondary:hover:not(:disabled),[data-theme=arcade] input,[data-theme=arcade] textarea{background:#183c30;border-color:#4b7f68;color:#e9fff0;border-radius:5px}
+[data-theme=arcade] .primary,[data-theme=arcade] #spin{background:#a6f5ba;color:#11251b;border-radius:5px}
+[data-theme=arcade] .primary:hover:not(:disabled),[data-theme=arcade] #spin:hover:not(:disabled){background:#cdffdb;color:#11251b}
+[data-theme=arcade] #status,[data-theme=arcade] .final-card,[data-theme=arcade] .final-player,[data-theme=arcade] .winner .prize-place,[data-theme=arcade] dialog{background:#1b3c30;border-color:#4d8169;color:var(--ink)}
+:root[data-theme=studio]{color-scheme:light;--ink:#232331;--muted:#514b51;--purple:#795017;--line:#d5c7b5;--bg:#f4ede3;--pink:#8e3047}
+[data-theme=studio] body{background:radial-gradient(ellipse at 34% 3%,#fff5dc,transparent 62%),#efe7dc}
+[data-theme=studio] .topbar{border-color:#d6c6b1}
+[data-theme=studio] .wordmark,[data-theme=studio] .eyebrow{color:#70461a}
+[data-theme=studio] .wordmark i{background:#a3743b;color:white;border-radius:50%}
+[data-theme=studio] .intro h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.035em}
+[data-theme=studio] .card{background:#fffcf6;border:1px solid #d5c7b5;border-radius:14px;box-shadow:0 6px 22px #684a2412}
+[data-theme=studio] .stage{background:radial-gradient(circle,#ecd5aa,#f8ead2 55%,#efe2cf);border-color:#d5c3a9;border-radius:12px}
+[data-theme=studio] .wheel-wrap canvas{box-shadow:0 10px 24px #55422638}
+[data-theme=studio] .hub{background:#fff5e3;color:#70461a;border-color:#b2803d;box-shadow:none}
+[data-theme=studio] .pointer{background:#99692f}
+[data-theme=studio] .twitch-card{background:linear-gradient(145deg,#fff1d9,#fffaf1)}
+[data-theme=studio] .twitch-card .state,[data-theme=studio] .twitch-card[data-live=true] .state,[data-theme=studio] .disclosure summary,[data-theme=studio] .list-title{color:#51452e}
+[data-theme=studio] .pill{background:#efdfc3;color:#5a3e21}
+[data-theme=studio] .theme-select,[data-theme=studio] .secondary,[data-theme=studio] .secondary:hover:not(:disabled){background:#f1e7d5;border-color:#d0bfa5;color:#443221}
+[data-theme=studio] .primary,[data-theme=studio] #spin{background:#644321;color:#fff4db}
+[data-theme=studio] .primary:hover:not(:disabled),[data-theme=studio] #spin:hover:not(:disabled){background:#7c532a;color:#fff8e4}
+[data-theme=studio] input,[data-theme=studio] textarea{background:#fffdf7;border-color:#c8b9a2;color:#232331}
+[data-theme=studio] input::placeholder,[data-theme=studio] textarea::placeholder{color:#635b56}
+[data-theme=studio] #status,[data-theme=studio] .final-card,[data-theme=studio] .final-player,[data-theme=studio] .winner .prize-place,[data-theme=studio] dialog{background:#f6ecda;border-color:#d5c7b5;color:var(--ink)}
+[data-theme=studio] .winner #winner-name,[data-theme=studio] .final-player strong{color:#59391c}
+[data-theme=studio] .danger,[data-theme=studio] .error{color:#8e2945!important;border-color:#bc8a99}
+
+</style></head>
+<body><main>
+<div class="topbar"><span class="wordmark"><i aria-hidden="true">✦</i> WHEEL / LIVE</span><label class="theme-control"><span>Оформление</span><select id="theme" class="theme-select"><option value="neon">Неон</option><option value="arcade">Аркада</option><option value="studio">Студия</option></select></label></div>
+<header class="intro"><div><div class="eyebrow">Последний остаётся в игре</div><h1>Колесо Фортуны</h1><p>Колесо выбирает, кто теряет жизнь. Призы достаются тем, кто продержался дольше.</p></div>
+<div class="view-actions"><button id="backup-open" type="button" class="secondary">Копия игры</button><button id="prizes-open" type="button" class="secondary">Призы</button><button id="clean" type="button" class="secondary" aria-pressed="false">Вид для стрима</button></div></header>
+<div class="layout"><section class="card game"><div class="game-head"><h2>Игровое колесо</h2><span id="active" class="pill"></span></div><div class="stage"><div class="wheel-wrap"><canvas id="wheel" width="960" height="960" aria-label="Колесо участников"></canvas><div class="pointer"></div><div class="hub">✦</div></div></div><section id="final-card" class="final-card" aria-labelledby="final-heading" hidden><h2 id="final-heading">🏁 Финал</h2><div id="final-players" class="final-players"></div><p>Финальные прокруты запускаются вручную.</p></section><form id="spin-form"><button id="spin" class="primary">Крутить колесо</button><button id="auto" type="button" class="secondary" aria-pressed="false">Автопрокрут</button><button id="undo" type="button" class="secondary">Отменить</button></form><p id="status" role="status"></p><div class="game-foot"><button id="results-open" type="button" class="secondary" hidden>Итоги игры</button></div></section>
+<div class="side"><section class="card panel twitch-card" id="twitch-card">
+<div class="twitch-head"><h2>Участники из Twitch</h2><span class="pill" id="twitch-badge">Не подключён</span></div>
+<p class="state" id="twitch-state" role="status">Подключи свой канал или добавь игроков вручную.</p>
+<p>Команда для чата: <strong class="mono" id="join-label">!join</strong> <span id="join-state">· регистрация закрыта</span></p>
+<div class="twitch-actions"><button type="button" class="secondary" id="twitch-open">Настроить Twitch</button><button type="button" class="secondary" id="join-toggle" disabled>Открыть запись</button></div>
+</section>
+<section class="card panel roster"><div class="panel-head"><h2>Участники <span id="count" class="pill"></span></h2><button id="import-open" class="secondary host-extra">Импорт</button></div><form id="add-form" class="host-extra"><label>Имя игрока<input id="name" placeholder="Например, Алексей" maxlength="60" required></label><label>Жизни<input id="lives" type="number" min="1" max="9999" value="3" required></label><button class="primary add">Добавить игрока</button></form><details class="disclosure host-extra"><summary>Темп игры</summary><div class="timing-controls"><label class="duration">⏱ Длительность прокрута <span><input id="duration" form="spin-form" type="number" min="0.5" max="60" step="0.1" required> сек.</span></label><label class="duration">Пауза автопрокрута <span><input id="auto-pause" type="number" min="0" max="60" step="0.1" required> сек.</span></label></div></details><h3 class="list-title">Список игроков</h3><ul id="players"></ul><div class="roster-actions host-extra"><button id="restart" class="secondary">↻ Новый раунд</button><button id="delete-all" type="button" class="secondary danger">Удалить всех</button></div></section>
+<section class="card panel history"><details class="disclosure"><summary id="history-heading">История жизней <span id="history-count" class="pill"></span></summary><ol id="history"></ol><button id="clear-history" type="button" class="secondary">Очистить историю</button></details></section></div></div></main>
+<dialog id="import-dialog"><form id="import-form"><h2>Импорт игроков</h2><p>По одному игроку на строку. Укажите имя и число жизней через пробел.</p><textarea id="import-list" rows="6" placeholder="Алиса 3&#10;Борис 5&#10;Анна Мария 2" required></textarea><p class="error" id="import-error" role="alert"></p><div class="actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Добавить игроков</button></div></form></dialog>
+<dialog id="edit-dialog"><form id="edit-form"><h2>Редактировать игрока</h2><label>Имя<input id="edit-name" maxlength="60" required></label><label>Оставшиеся жизни<input id="edit-lives" type="number" min="0" max="9999" required></label><div class="actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Сохранить</button></div><button id="delete-player-open" type="button" class="secondary danger">Удалить игрока</button></form></dialog>
+<dialog id="delete-player-dialog" aria-labelledby="delete-player-heading"><form id="delete-player-form"><h2 id="delete-player-heading">Удалить игрока?</h2><p id="delete-player-name"></p><div class="actions"><button type="button" class="secondary" data-close autofocus>Отмена</button><button class="secondary danger">Удалить игрока</button></div></form></dialog><dialog id="restart-dialog"><form id="restart-form"><h2>Начать новый раунд?</h2><p>Все игроки вернутся с исходным количеством жизней. История сохранится.</p><div class="actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Начать раунд</button></div></form></dialog>
+<dialog id="delete-dialog"><form id="delete-form"><h2>Удалить всех игроков?</h2><p>Список игроков и колесо очистятся. История жизней сохранится.</p><div class="actions"><button type="button" class="secondary" data-close autofocus>Отмена</button><button class="secondary danger">Удалить всех</button></div></form></dialog><dialog id="clear-history-dialog"><form id="clear-history-form"><h2>Очистить историю жизней?</h2><p>Все записи истории будут удалены.</p><div class="actions"><button type="button" class="secondary" data-close autofocus>Отмена</button><button class="secondary danger">Очистить историю</button></div></form></dialog><dialog id="prizes-dialog" aria-labelledby="prizes-heading"><form id="prizes-form"><h2 id="prizes-heading">Призовые места</h2><label>Количество призовых мест<input id="prize-places" type="number" min="1" max="9999" step="1" required></label><p>Укажите приз для каждого места. Поля можно оставить пустыми.</p><div id="prize-fields"></div><div class="actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Сохранить</button></div></form></dialog><dialog id="backup-dialog" aria-labelledby="backup-heading"><form id="backup-form"><h2 id="backup-heading">Резервная копия игры</h2><p>Сохраните игроков, жизни, настройки и историю в JSON-файл. Восстановление заменит текущую игру.</p><div class="actions"><button id="backup-export" type="button" class="secondary">Скачать копию</button></div><label>Выберите файл копии<input id="backup-file" type="file" accept=".json,application/json" required></label><p class="error" id="backup-error" role="alert"></p><div class="actions"><button type="button" class="secondary" data-close>Закрыть</button><button class="primary">Восстановить игру</button></div></form></dialog><dialog id="winner-dialog" class="winner" aria-labelledby="winner-heading"><div class="confetti" aria-hidden="true"></div><div class="trophy" aria-hidden="true">🏆</div><h2 id="winner-heading">Победитель!</h2><p id="winner-name"></p><p id="winner-lives"></p><h3 class="places-title">Итоговые места</h3><p id="final-spins"></p><ol id="final-places" aria-label="Итоговые места"></ol><div class="result-actions"><button id="share-results" type="button" class="secondary">Поделиться итогами</button><button class="primary" data-close>Отлично!</button></div><p id="share-status" role="status"></p><textarea id="share-text" rows="5" aria-label="Итоги для копирования" readonly hidden></textarea></dialog><script>'use strict';
+const byId = id => document.getElementById(id);
+const palettes = {
+  neon: {sectors:['#7246c6','#a32969','#305ba9','#167869','#7a379c','#a65124','#404686','#9b3655'],empty:'#33294d',lines:'#504266',rim:'#65547f'},
+  arcade: {sectors:['#236d51','#a43952','#246982','#906018','#547332','#574196','#913d22','#344e88'],empty:'#153c30',lines:'#3e705c',rim:'#70a78b'},
+  studio: {sectors:['#825c36','#784450','#416377','#69774c','#915436','#525b81','#76612a','#7f504a'],empty:'#c7ac82',lines:'#dfc6a0',rim:'#805b36'}
+};
+const pickTheme = v => Object.hasOwn(palettes,v) ? v : null;
+const queryTheme = pickTheme(new URLSearchParams(location.search).get('style'));
+let theme = queryTheme ?? 'neon';
+try { if (!queryTheme) theme = pickTheme(localStorage.getItem('wheel-v2-style')) ?? theme; } catch {}
+let colors = palettes[theme].sectors;
+document.documentElement.dataset.theme = theme;
+byId('theme').value = theme;
+const key = 'fortune-wheel-v2';
+const initial = () => ({players:[], history:[], round:1, duration:5, autoPause:3, winner:null, nextId:1, eliminated:[], spins:0, prizePlaces:1, prizes:[]});
+let state = initial();
+try { state = {...state, ...JSON.parse(localStorage.getItem(key) ?? localStorage.getItem('fortune-lives-v1'))}; } catch {}
+let rotation = 0;
+let spinning = false;
+let lastSpin = null;
+let auto = false;
+let autoTimer;
+let highlighted = null;
+let editing = null;
+const tau = Math.PI * 2;
+const canvas = byId('wheel');
+const ctx = canvas.getContext('2d');
+const active = () => state.players.filter(player => player.lives > 0);
+const formatTime = new Intl.DateTimeFormat('ru', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const color = player => colors[(player.id - 1) % colors.length];
+function save() {
+  try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
+}
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+function lifeDisplay(player, showSpent = true) {
+  const total = showSpent ? Math.max(player.initialLives, player.lifeDisplayTotal ?? 0, player.lives) : player.lives;
+  const hearts = element('span', undefined, 'hearts');
+  hearts.setAttribute('aria-label', 'Осталось жизней: ' + player.lives + (showSpent ? ' из ' + total : ''));
+  const icons = element('span', undefined, 'heart-icons');
+  icons.setAttribute('aria-hidden', 'true');
+  const spent = total - player.lives;
+  for (const [amount, style] of [[player.lives, 'heart-live'], [spent, 'heart-spent']]) {
+    if (!amount) continue;
+    if (total > 8) {
+      icons.append(element('span', '💗' + (amount > 1 ? ' × ' + amount : ''), style));
+      continue;
+    }
+    for (let index = 0; index < amount; index++) icons.append(element('span','💗',style));
+  }
+  const count = element('span', player.lives, 'heart-count');
+  count.setAttribute('aria-hidden', 'true');
+  hearts.append(icons, count);
+  return hearts;
+}
+function draw(players = active()) {
+  const center = canvas.width / 2;
+  const radius = center - 7;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.save();
+  ctx.translate(center,center);
+  const step = tau / (players.length || 1);
+  const start = rotation - Math.PI / 2;
+  if (!players.length) {
+    ctx.fillStyle = palettes[theme].empty;
+    ctx.beginPath();
+    ctx.arc(0,0,radius,0,tau);
+    ctx.fill();
+    for (let index = 0; index < 8; index++) {
+      const angle = index * tau / 8;
+      ctx.strokeStyle = palettes[theme].lines;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.lineTo(radius * Math.cos(angle),radius * Math.sin(angle));
+      ctx.stroke();
+    }
+  }
+  players.forEach((player,index) => {
+    const angle = start + step * index;
+    ctx.fillStyle = color(player);
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.arc(0,0,radius,angle,angle + step);
+    ctx.closePath();
+    ctx.fill();
+    if (players.length > 1) {
+      ctx.strokeStyle = '#ffffffab';
+      ctx.lineWidth = players.length > 40 ? 1 : 3;
+      ctx.stroke();
+    }
+    if (player.id === highlighted) {
+      ctx.fillStyle = '#ffffff3d';
+      ctx.fill();
+      ctx.strokeStyle = '#ffdb70';
+      ctx.lineWidth = 9;
+      ctx.stroke();
+    }
+    const fontSize = Math.min(37, 550 / players.length);
+    if (fontSize < 14) return;
+    ctx.save();
+    ctx.rotate(angle + step / 2);
+    ctx.fillStyle = '#fff';
+    ctx.font = '700 ' + fontSize + 'px Segoe UI, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    let label = player.name;
+    while (ctx.measureText(label).width > 315 && label.length > 2) {
+      label = label.replace(/.?…?$/u,'…');
+      if (ctx.measureText(label).width > 315) label = label.slice(0,-2) + '…';
+    }
+    ctx.fillText(label,radius - 28,0);
+    ctx.restore();
+  });
+  ctx.beginPath();
+  ctx.arc(0,0,radius,0,tau);
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = players.length ? '#fff' : palettes[theme].rim;
+  ctx.stroke();
+  ctx.restore();
+}
+function log(title, detail) {
+  state.history.unshift({title, detail, time:Date.now(), round:state.round});
+}
+function recordElimination(player, previousLives) {
+  if (previousLives > 0 && !player.lives) state.eliminated.push(player.id);
+  if (previousLives === 0 && player.lives > 0) {
+    state.eliminated = state.eliminated.filter(id => id !== player.id);
+  }
+}
+function finalStandings(player) {
+  const eliminated = new Map(state.players.filter(item => !item.lives).map(item => [item.id,item]));
+  const standings = [{place:1,player}];
+  for (const id of [...state.eliminated].reverse()) {
+    const item = eliminated.get(id);
+    if (!item) continue;
+    standings.push({place:standings.length + 1,player:item});
+    eliminated.delete(id);
+  }
+  for (const item of eliminated.values()) standings.push({place:null,player:item});
+  return standings;
+}
+function showResults(player) {
+  byId('winner-name').textContent = player.name;
+  byId('winner-lives').textContent = 'Оставшиеся жизни: ' + player.lives;
+  byId('final-spins').textContent = 'Всего прокрутов: ' + state.spins;
+  byId('share-status').textContent = '';
+  byId('share-text').hidden = true;
+  const rows = byId('final-places');
+  rows.replaceChildren();
+  for (const {place,player:item} of finalStandings(player)) {
+    const prize = place !== null && place <= state.prizePlaces;
+    const row = element('li',undefined,prize ? 'prize-place' : undefined);
+    const rank = element('strong',place ?? '—');
+    if (prize) rank.setAttribute('aria-label','Призовое место ' + place);
+    const name = element('span',item.name + (place === null ? ' · порядок выбывания неизвестен' : ''));
+    if (prize) {
+      name.append(element('span',['🥇','🥈','🥉'][place - 1] ?? '🏅','prize-medal'));
+      const description = state.prizes[place - 1];
+      if (description) name.append(element('span',description,'prize-description'));
+    }
+    const lives = element('span',item.initialLives + ' 💗','place-lives');
+    lives.setAttribute('aria-label','Жизней изначально: ' + item.initialLives);
+    row.append(rank,name,lives);
+    rows.append(row);
+  }
+  byId('winner-dialog').showModal();
+}
+function finishIfNeeded(previousCount) {
+  const remaining = active();
+  if (previousCount < 2 || remaining.length !== 1 || state.winner) return null;
+  const player = remaining[0];
+  state.winner = player.id;
+  log('🏆 Победитель — ' + player.name,'Жизни: ' + player.lives);
+  return player;
+}
+function announce(player) {
+  const confetti = document.querySelector('.confetti');
+  confetti.replaceChildren();
+  for (let index = 0; index < 28; index++) {
+    const piece = element('i');
+    piece.style.left = (index * 37 % 100) + '%';
+    piece.style.background = colors[index % colors.length];
+    piece.style.animationDelay = (index % 8) * 55 + 'ms';
+    confetti.append(piece);
+  }
+  showResults(player);
+}
+function render(message, wheelPlayers) {
+  const remaining = active();
+  const winner = state.players.find(player => player.id === state.winner);
+  const finalPlayers = byId('final-players');
+  const isFinal = remaining.length === 2;
+  byId('final-card').hidden = !isFinal;
+  finalPlayers.replaceChildren();
+  if (isFinal) {
+    remaining.forEach((player,index) => {
+      if (index) finalPlayers.append(element('span','против','final-versus'));
+      const finalist = element('div',undefined,'final-player');
+      finalist.append(element('strong',player.name),lifeDisplay(player,false));
+      finalPlayers.append(finalist);
+    });
+  }
+  byId('active').textContent = 'В игре: ' + remaining.length;
+  byId('count').textContent = state.players.length;
+  byId('history-count').textContent = state.history.length;
+  byId('status').textContent = message || (winner ? 'Победитель — ' + winner.name : remaining.length < 2 ? 'Для прокрута нужны хотя бы два игрока.' : remaining.length === 2 ? 'Финал: запустите колесо вручную.' : 'Раунд ' + state.round + ' · Колесо готово');
+  const locked = spinning || auto;
+  byId('results-open').hidden = !winner || spinning;
+  const controls = document.querySelectorAll('#add-form input,#add-form button,#import-open,#duration,#auto-pause,#prizes-open,#backup-open');
+  controls.forEach(control => { control.disabled = locked; });
+  byId('restart').disabled = locked || !state.players.length;
+  byId('delete-all').disabled = locked || !state.players.length;
+  byId('clear-history').disabled = locked || !state.history.length;
+  byId('undo').disabled = locked || !lastSpin;
+  byId('spin').disabled = locked || remaining.length < 2 || !!winner;
+  byId('auto').disabled = !auto && (spinning || remaining.length < 3 || !!winner);
+  byId('auto').textContent = auto ? 'Остановить автопрокрут' : 'Автопрокрут';
+  byId('auto').setAttribute('aria-pressed', String(auto));
+  const list = byId('players');
+  list.replaceChildren();
+  if (!state.players.length) list.append(element('li','Добавьте игроков вручную или импортируйте список.','empty'));
+  state.players.forEach(player => {
+    const row = element('li',undefined,player.lives ? 'player' : 'player out');
+    row.classList.toggle('highlighted', player.id === highlighted);
+    const swatch = element('span',undefined,'swatch');
+    swatch.style.background = color(player);
+    const hearts = lifeDisplay(player);
+    const edit = element('button','✎','secondary edit');
+    edit.type = 'button';
+    edit.disabled = locked;
+    edit.title = 'Редактировать';
+    edit.setAttribute('aria-label','Редактировать игрока ' + player.name);
+    edit.onclick = () => {
+      editing = player.id;
+      byId('edit-name').value = player.name;
+      byId('edit-lives').value = player.lives;
+      byId('edit-dialog').showModal();
+    };
+    row.append(swatch,element('span',player.name + (player.lives ? '' : ' · выбыл'),'player-name'),hearts,edit);
+    list.append(row);
+  });
+  const historyList = byId('history');
+  historyList.replaceChildren();
+  if (!state.history.length) historyList.append(element('li','Потери и изменения жизней появятся здесь.','empty'));
+  state.history.forEach(entry => {
+    const row = element('li',undefined,'entry');
+    const description = element('div');
+    const timestamp = element('time',formatTime.format(entry.time));
+    timestamp.dateTime = new Date(entry.time).toISOString();
+    description.append(element('strong',entry.title),element('small','Раунд ' + entry.round + ' · ' + entry.detail));
+    row.append(description,timestamp);
+    historyList.append(row);
+  });
+  draw(wheelPlayers);
+}
+function addPlayers(players) {
+  lastSpin = null;
+  players.forEach(({name,lives}) => {
+    state.players.push({id:state.nextId++,name,lives,initialLives:lives});
+    log(name,'Добавлен · Жизни: ' + lives);
+  });
+  if (active().length > 1) state.winner = null;
+  save();
+  render();
+}
+function attachForm(id, submit) {
+  byId(id).addEventListener('submit', event => {
+    event.preventDefault();
+    if (!spinning && !auto) submit(event);
+  });
+}
+byId('duration').value = state.duration;
+byId('auto-pause').value = state.autoPause;
+function renderPrizeFields() {
+  const count = byId('prize-places');
+  if (!count.checkValidity()) return;
+  const fields = byId('prize-fields');
+  for (let index = fields.children.length; index < count.valueAsNumber; index++) {
+    const label = element('label',(index + 1) + '-е место');
+    const input = element('input');
+    input.maxLength = 120;
+    input.placeholder = 'Например, подарочный сертификат';
+    input.value = state.prizes[index] ?? '';
+    label.append(input);
+    fields.append(label);
+  }
+  Array.from(fields.children).forEach((label,index) => { label.hidden = index >= count.valueAsNumber; });
+}
+byId('prizes-open').onclick = () => {
+  byId('prize-places').value = state.prizePlaces;
+  byId('prize-fields').replaceChildren();
+  renderPrizeFields();
+  byId('prizes-dialog').showModal();
+};
+byId('prize-places').oninput = renderPrizeFields;
+attachForm('prizes-form', () => {
+  state.prizePlaces = byId('prize-places').valueAsNumber;
+  state.prizes = Array.from(byId('prize-fields').children).slice(0,state.prizePlaces)
+    .map(label => label.firstElementChild.value.trim());
+  byId('prizes-dialog').close();
+  save();
+});
+byId('auto-pause').onchange = () => {
+  if (!byId('auto-pause').reportValidity()) return;
+  state.autoPause = byId('auto-pause').valueAsNumber;
+  save();
+};
+byId('duration').onchange = () => {
+  if (!byId('duration').reportValidity()) return;
+  state.duration = byId('duration').valueAsNumber;
+  save();
+};
+attachForm('add-form', event => {
+  const name = byId('name').value.trim();
+  if (!name) { byId('name').focus(); return; }
+  addPlayers([{name,lives:byId('lives').valueAsNumber}]);
+  event.target.reset();
+  byId('name').focus();
+});
+byId('import-open').onclick = () => {
+  byId('import-error').textContent = '';
+  byId('import-dialog').showModal();
+};
+attachForm('import-form', event => {
+  const players = [];
+  const lines = byId('import-list').value.split(/\r?\n/);
+  for (const [index, rawLine] of lines.entries()) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const match = line.match(/^(.+?)\s+([0-9]{1,4})$/);
+    if (!match || match[1].length > 60 || Number(match[2]) < 1) {
+      byId('import-error').textContent = 'Строка ' + (index + 1) + ': введите имя и число жизней от 1 до 9999.';
+      return;
+    }
+    players.push({name:match[1],lives:Number(match[2])});
+  }
+  if (!players.length) {
+    byId('import-error').textContent = 'Введите хотя бы одного игрока.';
+    return;
+  }
+  addPlayers(players);
+  event.target.reset();
+  byId('import-dialog').close();
+});
+attachForm('edit-form', () => {
+  const player = state.players.find(item => item.id === editing);
+  const name = byId('edit-name').value.trim();
+  if (!player || !name) return;
+  const previousCount = active().length;
+  const oldName = player.name;
+  const oldLives = player.lives;
+  player.name = name;
+  player.lives = byId('edit-lives').valueAsNumber;
+  recordElimination(player,oldLives);
+  player.lifeDisplayTotal = Math.max(player.lifeDisplayTotal ?? 0, oldLives, player.lives);
+  if (oldName !== name || oldLives !== player.lives) {
+    lastSpin = null;
+    log(oldName === name ? name : oldName + ' → ' + name,
+      'Жизни: ' + oldLives + ' → ' + player.lives + (player.lives ? '' : ' · Выбыл'));
+  }
+  if (active().length !== 1 || player.id === state.winner && !player.lives) state.winner = null;
+  const winner = finishIfNeeded(previousCount);
+  byId('edit-dialog').close();
+  save();
+  render();
+  if (winner) announce(winner);
+});
+byId('delete-player-open').onclick = () => {
+  const player = state.players.find(item => item.id === editing);
+  if (!player) return;
+  byId('delete-player-name').textContent = player.name;
+  byId('delete-player-dialog').showModal();
+};
+attachForm('delete-player-form', () => {
+  const player = state.players.find(item => item.id === editing);
+  if (!player) return;
+  const previousCount = active().length;
+  lastSpin = null;
+  state.players = state.players.filter(item => item.id !== player.id);
+  state.eliminated = state.eliminated.filter(id => id !== player.id);
+  if (state.winner === player.id) state.winner = null;
+  log(player.name,'Удалён из игры');
+  const winner = finishIfNeeded(previousCount);
+  byId('delete-player-dialog').close();
+  byId('edit-dialog').close();
+  save();
+  render();
+  if (winner) announce(winner);
+  else byId('name').focus();
+});
+byId('restart').onclick = () => byId('restart-dialog').showModal();
+byId('clear-history').onclick = () => byId('clear-history-dialog').showModal();
+attachForm('clear-history-form', () => {
+  lastSpin = null;
+  state.history = [];
+  byId('clear-history-dialog').close();
+  save();
+  render(byId('status').textContent);
+  byId('history-heading').focus();
+});
+byId('delete-all').onclick = () => byId('delete-dialog').showModal();
+attachForm('delete-form', () => {
+  lastSpin = null;
+  log('Все игроки удалены', 'Удалено игроков: ' + state.players.length);
+  state.players = [];
+  state.eliminated = [];
+  state.spins = 0;
+  state.winner = null;
+  rotation = 0;
+  byId('delete-dialog').close();
+  save();
+  render();
+  byId('name').focus();
+});
+attachForm('restart-form', () => {
+  lastSpin = null;
+  state.round++;
+  state.eliminated = [];
+  state.spins = 0;
+  state.winner = null;
+  rotation = 0;
+  state.players.forEach(player => {
+    const previous = player.lives;
+    player.lives = player.initialLives;
+    player.hits = 0;
+    delete player.lifeDisplayTotal;
+    if (previous !== player.lives) log(player.name,'Жизни: ' + previous + ' → ' + player.lives);
+  });
+  log('Новый раунд','Исходные жизни восстановлены');
+  byId('restart-dialog').close();
+  save();
+  render();
+});
+document.querySelectorAll('[data-close]').forEach(button => {
+  button.onclick = () => button.closest('dialog').close();
+});
+function randomIndex(max) {
+  const cutoff = 4294967296 - (4294967296 % max);
+  const bytes = new Uint32Array(1);
+  do { crypto.getRandomValues(bytes); } while (bytes[0] >= cutoff);
+  return bytes[0] % max;
+}
+function spin() {
+  const players = active();
+  if (spinning || players.length < 2 || state.winner) return;
+  const index = randomIndex(players.length);
+  document.dispatchEvent(new Event('wheel:spin'));
+  const player = players[index];
+  const target = -(index + 0.5) * tau / players.length;
+  const start = rotation;
+  const distance = ((target - start) % tau + tau) % tau + 5 * tau;
+  lastSpin = {playerId:player.id, lives:player.lives, rotation:start, history:[...state.history]};
+  const duration = state.duration * 1000;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const started = performance.now();
+  spinning = true;
+  render('Колесо крутится…');
+  function frame(now) {
+    const progress = Math.min(1,(now - started) / duration);
+    rotation = start + distance * (1 - (1 - progress) ** 4);
+    if (!reducedMotion || progress === 1) draw(players);
+    if (progress < 1) {
+      requestAnimationFrame(frame);
+      return;
+    }
+    const before = player.lives;
+    player.lives--;
+    player.hits = (player.hits ?? 0) + 1;
+    state.spins++;
+    recordElimination(player,before);
+    log(player.name,'Жизни: ' + before + ' → ' + player.lives + (player.lives ? '' : ' · Выбыл'));
+    rotation %= tau;
+    const winner = finishIfNeeded(players.length);
+    const pausedForFinal = auto && active().length === 2;
+    if (winner || pausedForFinal) stopAuto();
+    highlighted = player.id;
+    const message = player.name + (player.lives ? ' теряет жизнь. Осталось: ' + player.lives : ' выбывает из колеса.') + (winner ? ' Победитель — ' + winner.name + '.' : '') + (pausedForFinal ? ' Финал: запустите колесо вручную.' : '');
+    save();
+    render(message, players);
+    setTimeout(() => {
+      spinning = false;
+      highlighted = null;
+      render(message);
+      if (winner) announce(winner);
+      else if (auto) autoTimer = setTimeout(spin,state.autoPause * 1000);
+    }, 1000);
+  }
+  requestAnimationFrame(frame);
+}
+attachForm('spin-form', () => {
+  state.duration = byId('duration').valueAsNumber;
+  spin();
+});
+function stopAuto() {
+  auto = false;
+  clearTimeout(autoTimer);
+}
+byId('auto').onclick = () => {
+  if (auto) {
+    stopAuto();
+    if (spinning) {
+      byId('auto').textContent = 'Автопрокрут';
+      byId('auto').setAttribute('aria-pressed','false');
+      byId('auto').disabled = true;
+    } else render(byId('status').textContent);
+    return;
+  }
+  if (active().length < 3 || !byId('duration').reportValidity() || !byId('auto-pause').reportValidity()) return;
+  state.duration = byId('duration').valueAsNumber;
+  state.autoPause = byId('auto-pause').valueAsNumber;
+  auto = true;
+  spin();
+};
+byId('undo').onclick = () => {
+  if (!lastSpin || spinning || auto) return;
+  const player = state.players.find(item => item.id === lastSpin.playerId);
+  const before = player.lives;
+  player.lives = lastSpin.lives;
+  player.hits--;
+  state.spins--;
+  recordElimination(player,before);
+  state.winner = null;
+  state.history = lastSpin.history;
+  rotation = lastSpin.rotation;
+  lastSpin = null;
+  save();
+  render('Прокрут отменён. Жизнь возвращена: ' + player.name + '.');
+};
+byId('backup-open').onclick = () => {
+  byId('backup-form').reset();
+  byId('backup-error').textContent = '';
+  byId('backup-dialog').showModal();
+};
+byId('results-open').onclick = () => {
+  const winner = state.players.find(player => player.id === state.winner);
+  if (winner) showResults(winner);
+};
+byId('share-results').onclick = async () => {
+  const winner = state.players.find(player => player.id === state.winner);
+  if (!winner) return;
+  const summary = finalStandings(winner)
+    .map(({place,player}) => (place === null ? '—' : place + '.') + ' ' + player.name)
+    .join('\n');
+  try {
+    await navigator.clipboard.writeText(summary);
+    byId('share-status').textContent = 'Итоги скопированы.';
+  } catch {
+    const box = byId('share-text');
+    box.value = summary;
+    box.hidden = false;
+    box.select();
+    byId('share-status').textContent = 'Скопируйте выделенный текст.';
+  }
+};
+byId('backup-export').onclick = () => {
+  const file = new Blob([JSON.stringify({version:1,game:state},null,2)],{type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = element('a');
+  link.href = url;
+  link.download = 'fortune-wheel-backup.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+function readBackup(backup) {
+  const game = backup?.game;
+  const int = (value,min,max = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(value) && value >= min && value <= max;
+  const duration = (value,min,max) => Number.isFinite(value) && value >= min && value <= max && Number.isInteger(value * 10);
+  if (backup?.version !== 1 || !game || !Array.isArray(game.players) || !Array.isArray(game.history) ||
+      !int(game.round,1) || !int(game.nextId,1) || !duration(game.duration,.5,60) ||
+      !duration(game.autoPause,0,60)) return null;
+  const ids = new Set();
+  for (const player of game.players) {
+    if (!player || !int(player.id,1,game.nextId - 1) || ids.has(player.id) ||
+        typeof player.name !== 'string' || !player.name.trim() || player.name.length > 60 ||
+        !int(player.lives,0,9999) || !int(player.initialLives,1,9999) || !int(player.hits ?? 0,0) ||
+        (player.lifeDisplayTotal !== undefined && !int(player.lifeDisplayTotal,0,9999))) return null;
+    ids.add(player.id);
+  }
+  const survivors = game.players.filter(player => player.lives > 0);
+  if (game.winner !== null && (survivors.length !== 1 || survivors[0].id !== game.winner)) return null;
+  if (game.history.some(entry => !entry || typeof entry.title !== 'string' || typeof entry.detail !== 'string' ||
+      !int(entry.time,0,8640000000000000) || !int(entry.round,1,game.round))) return null;
+  const eliminated = game.eliminated ?? [];
+  const outIds = new Set(game.players.filter(player => !player.lives).map(player => player.id));
+  const prizePlaces = game.prizePlaces ?? 1;
+  const prizes = game.prizes ?? [];
+  if (!int(game.spins ?? 0,0) || !int(prizePlaces,1,9999) ||
+      !Array.isArray(prizes) || prizes.length > prizePlaces ||
+      prizes.some(prize => typeof prize !== 'string' || prize.length > 120) ||
+      !Array.isArray(eliminated) || eliminated.some(id => !outIds.has(id)) ||
+      new Set(eliminated).size !== eliminated.length) return null;
+  return {players:game.players, history:game.history, round:game.round, duration:game.duration,
+    autoPause:game.autoPause, winner:game.winner, nextId:game.nextId, eliminated, spins:game.spins ?? 0, prizePlaces, prizes};
+}
+attachForm('backup-form', async event => {
+  const dialog = byId('backup-dialog');
+  const file = byId('backup-file').files[0];
+  if (!file) return;
+  const submit = event.submitter;
+  submit.disabled = true;
+  try {
+    const restored = readBackup(JSON.parse(await file.text()));
+    if (!restored) throw new Error();
+    if (!dialog.open || byId('backup-file').files[0] !== file) return;
+    state = restored;
+    document.dispatchEvent(new Event('wheel:reset'));
+    lastSpin = null;
+    rotation = 0;
+    byId('duration').value = state.duration;
+    byId('auto-pause').value = state.autoPause;
+    dialog.close();
+    save();
+    render();
+  } catch {
+    byId('backup-error').textContent = 'Не удалось прочитать резервную копию игры.';
+  } finally {
+    submit.disabled = false;
+  }
+});
+render();
+
+byId('theme').addEventListener('change', () => {
+  theme = pickTheme(byId('theme').value) ?? 'neon';
+  colors = palettes[theme].sectors;
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('wheel-v2-style',theme); } catch {}
+  try { const url=new URL(location.href); url.searchParams.set('style',theme);history.replaceState(null,'',url); } catch {}
+  if (!spinning) draw();
+  document.querySelectorAll('#players .swatch').forEach((el,i) => {if (state.players[i]) el.style.background=color(state.players[i]);});
+});
+byId('clean').addEventListener('click', () => {
+  const on = document.body.classList.toggle('clean');
+  byId('clean').textContent = on ? 'Вернуть настройки' : 'Вид для стрима';
+  byId('clean').setAttribute('aria-pressed',String(on));
+});
+const twitchDialog = element('dialog');
+twitchDialog.setAttribute('aria-labelledby','twitch-heading');
+twitchDialog.innerHTML = '<form id="twitch-config"><h2 id="twitch-heading">Подключить публичный чат</h2><p>Введи название канала. Вход в Twitch не нужен; колесо только читает команды и не пишет в чат.</p><label>Канал Twitch<input id="twitch-channel" placeholder="Например, twitchdev" autocomplete="off" spellcheck="false" maxlength="26" required></label><label>Команда для участия<input id="join-command" value="!join" maxlength="24" required></label><label>Жизни для новых игроков<input id="join-lives" type="number" value="3" min="1" max="9999" required></label><p id="twitch-dialog-status" role="status"></p><div class="actions"><button type="button" class="secondary" id="twitch-close">Закрыть</button><button type="button" class="secondary" id="twitch-disconnect" hidden>Отключить</button><button type="submit" class="primary" id="twitch-connect">Подключить</button></div></form>';
+document.body.append(twitchDialog);
+byId('twitch-open').onclick = () => twitchDialog.showModal();
+byId('twitch-close').onclick = () => twitchDialog.close();
+window.wheelStream = Object.freeze({
+  addFromChat({id,login,name}, lives) {
+    if (spinning || auto || state.winner || !id || !login || state.players.length >= 1000) return false;
+    const canonical = x => x.toLocaleLowerCase().replace(/^@/,'').trim();
+    if (state.players.some(p => p.twitchId === id || (p.twitchLogin && canonical(p.twitchLogin) === canonical(login)) || canonical(p.name) === canonical(login) || canonical(p.name) === canonical(name))) return false;
+    const label = String(name || login).trim().slice(0,60);
+    if (!label) return false;
+    lastSpin = null;
+    state.players.push({id:state.nextId++,name:label,lives,initialLives:lives,twitchId:id,twitchLogin:login});
+    log(label,'Записался из Twitch · Жизни: ' + lives);
+    save();render();
+    return true;
+  },
+  canRegister: () => !spinning && !auto && !state.winner && !state.spins
+});
+
+</script><script type="module" src="./stream.mjs"></script></body></html>
+
