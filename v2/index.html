@@ -68,9 +68,57 @@ body.clean .roster{align-self:start}
 body.clean #add-form,body.clean .intro p,body.clean .list-title{display:none}
 body.clean .intro{margin:18px 0}.clean .wheel-wrap{width:min(100%,450px,46vh)}
 
+
+.theme-control{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px}
+.theme-select{padding:7px 8px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:#211a30;color:var(--ink);font-weight:700;max-width:145px}
+.theme-select:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.theme-control>span{color:var(--muted)}
+@media(max-width:450px){.theme-control>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+:root[data-theme=arcade]{--ink:#f3fff5;--muted:#bad9cf;--purple:#a0f4bd;--line:#386459;--bg:#0e2320;--pink:#ffae9f}
+[data-theme=arcade] body{background:repeating-linear-gradient(90deg,transparent 0 31px,#5bc38f0b 31px 32px),repeating-linear-gradient(0deg,#0d241f 0 31px,#294e42 31px 32px)}
+[data-theme=arcade] .topbar{border-color:var(--line)}
+[data-theme=arcade] .wordmark,[data-theme=arcade] .eyebrow{color:#a1ffc0}
+[data-theme=arcade] .wordmark i{background:#96f2ae;color:#0b2117;border-radius:4px}
+[data-theme=arcade] .intro h1,[data-theme=arcade] .game-head h2,[data-theme=arcade] .twitch-head h2{font-family:ui-monospace,"Cascadia Mono",monospace;letter-spacing:-.065em}
+[data-theme=arcade] .card{background:#102e27;border:1px solid #5b9b81;border-radius:9px;box-shadow:4px 4px 0 #071b14}
+[data-theme=arcade] .game{grid-row:1}
+[data-theme=arcade] .stage{background:repeating-linear-gradient(0deg,transparent 0 5px,#9ff4b80d 5px 6px),radial-gradient(circle,#305547,#0d2520 72%);border-color:#38695b;border-radius:8px}
+[data-theme=arcade] .wheel-wrap canvas{box-shadow:0 0 25px #67dba63a}
+[data-theme=arcade] .hub{background:#102d25;color:#a6f7bc;border-color:#a6f7bc;box-shadow:none}
+[data-theme=arcade] .pointer{background:#adffc6}
+[data-theme=arcade] .twitch-card{background:linear-gradient(145deg,#193c30,#102a24)}
+[data-theme=arcade] .twitch-card .state,[data-theme=arcade] .disclosure summary,[data-theme=arcade] .list-title{color:#c6ecd8}
+[data-theme=arcade] .pill{background:#254839;color:#e3fae9}
+[data-theme=arcade] .theme-select,[data-theme=arcade] .secondary,[data-theme=arcade] .secondary:hover:not(:disabled),[data-theme=arcade] input,[data-theme=arcade] textarea{background:#183c30;border-color:#4b7f68;color:#e9fff0;border-radius:5px}
+[data-theme=arcade] .primary,[data-theme=arcade] #spin{background:#a6f5ba;color:#11251b;border-radius:5px}
+[data-theme=arcade] .primary:hover:not(:disabled),[data-theme=arcade] #spin:hover:not(:disabled){background:#cdffdb;color:#11251b}
+[data-theme=arcade] #status,[data-theme=arcade] .final-card,[data-theme=arcade] .final-player,[data-theme=arcade] .winner .prize-place,[data-theme=arcade] dialog{background:#1b3c30;border-color:#4d8169;color:var(--ink)}
+:root[data-theme=studio]{color-scheme:light;--ink:#232331;--muted:#514b51;--purple:#795017;--line:#d5c7b5;--bg:#f4ede3;--pink:#8e3047}
+[data-theme=studio] body{background:radial-gradient(ellipse at 34% 3%,#fff5dc,transparent 62%),#efe7dc}
+[data-theme=studio] .topbar{border-color:#d6c6b1}
+[data-theme=studio] .wordmark,[data-theme=studio] .eyebrow{color:#70461a}
+[data-theme=studio] .wordmark i{background:#a3743b;color:white;border-radius:50%}
+[data-theme=studio] .intro h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.035em}
+[data-theme=studio] .card{background:#fffcf6;border:1px solid #d5c7b5;border-radius:14px;box-shadow:0 6px 22px #684a2412}
+[data-theme=studio] .stage{background:radial-gradient(circle,#ecd5aa,#f8ead2 55%,#efe2cf);border-color:#d5c3a9;border-radius:12px}
+[data-theme=studio] .wheel-wrap canvas{box-shadow:0 10px 24px #55422638}
+[data-theme=studio] .hub{background:#fff5e3;color:#70461a;border-color:#b2803d;box-shadow:none}
+[data-theme=studio] .pointer{background:#99692f}
+[data-theme=studio] .twitch-card{background:linear-gradient(145deg,#fff1d9,#fffaf1)}
+[data-theme=studio] .twitch-card .state,[data-theme=studio] .twitch-card[data-live=true] .state,[data-theme=studio] .disclosure summary,[data-theme=studio] .list-title{color:#51452e}
+[data-theme=studio] .pill{background:#efdfc3;color:#5a3e21}
+[data-theme=studio] .theme-select,[data-theme=studio] .secondary,[data-theme=studio] .secondary:hover:not(:disabled){background:#f1e7d5;border-color:#d0bfa5;color:#443221}
+[data-theme=studio] .primary,[data-theme=studio] #spin{background:#644321;color:#fff4db}
+[data-theme=studio] .primary:hover:not(:disabled),[data-theme=studio] #spin:hover:not(:disabled){background:#7c532a;color:#fff8e4}
+[data-theme=studio] input,[data-theme=studio] textarea{background:#fffdf7;border-color:#c8b9a2;color:#232331}
+[data-theme=studio] input::placeholder,[data-theme=studio] textarea::placeholder{color:#635b56}
+[data-theme=studio] #status,[data-theme=studio] .final-card,[data-theme=studio] .final-player,[data-theme=studio] .winner .prize-place,[data-theme=studio] dialog{background:#f6ecda;border-color:#d5c7b5;color:var(--ink)}
+[data-theme=studio] .winner #winner-name,[data-theme=studio] .final-player strong{color:#59391c}
+[data-theme=studio] .danger,[data-theme=studio] .error{color:#8e2945!important;border-color:#bc8a99}
+
 </style></head>
 <body><main>
-<div class="topbar"><span class="wordmark"><i aria-hidden="true">✦</i> WHEEL / LIVE</span><span>Розыгрыши на стриме</span></div>
+<div class="topbar"><span class="wordmark"><i aria-hidden="true">✦</i> WHEEL / LIVE</span><label class="theme-control"><span>Оформление</span><select id="theme" class="theme-select"><option value="neon">Неон</option><option value="arcade">Аркада</option><option value="studio">Студия</option></select></label></div>
 <header class="intro"><div><div class="eyebrow">Последний остаётся в игре</div><h1>Колесо Фортуны</h1><p>Колесо выбирает, кто теряет жизнь. Призы достаются тем, кто продержался дольше.</p></div>
 <div class="view-actions"><button id="backup-open" type="button" class="secondary">Копия игры</button><button id="prizes-open" type="button" class="secondary">Призы</button><button id="clean" type="button" class="secondary" aria-pressed="false">Вид для стрима</button></div></header>
 <div class="layout"><section class="card game"><div class="game-head"><h2>Игровое колесо</h2><span id="active" class="pill"></span></div><div class="stage"><div class="wheel-wrap"><canvas id="wheel" width="960" height="960" aria-label="Колесо участников"></canvas><div class="pointer"></div><div class="hub">✦</div></div></div><section id="final-card" class="final-card" aria-labelledby="final-heading" hidden><h2 id="final-heading">🏁 Финал</h2><div id="final-players" class="final-players"></div><p>Финальные прокруты запускаются вручную.</p></section><form id="spin-form"><button id="spin" class="primary">Крутить колесо</button><button id="auto" type="button" class="secondary" aria-pressed="false">Автопрокрут</button><button id="undo" type="button" class="secondary">Отменить</button></form><p id="status" role="status"></p><div class="game-foot"><button id="results-open" type="button" class="secondary" hidden>Итоги игры</button></div></section>
@@ -87,7 +135,18 @@ body.clean .intro{margin:18px 0}.clean .wheel-wrap{width:min(100%,450px,46vh)}
 <dialog id="delete-player-dialog" aria-labelledby="delete-player-heading"><form id="delete-player-form"><h2 id="delete-player-heading">Удалить игрока?</h2><p id="delete-player-name"></p><div class="actions"><button type="button" class="secondary" data-close autofocus>Отмена</button><button class="secondary danger">Удалить игрока</button></div></form></dialog><dialog id="restart-dialog"><form id="restart-form"><h2>Начать новый раунд?</h2><p>Все игроки вернутся с исходным количеством жизней. История сохранится.</p><div class="actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Начать раунд</button></div></form></dialog>
 <dialog id="delete-dialog"><form id="delete-form"><h2>Удалить всех игроков?</h2><p>Список игроков и колесо очистятся. История жизней сохранится.</p><div class="actions"><button type="button" class="secondary" data-close autofocus>Отмена</button><button class="secondary danger">Удалить всех</button></div></form></dialog><dialog id="clear-history-dialog"><form id="clear-history-form"><h2>Очистить историю жизней?</h2><p>Все записи истории будут удалены.</p><div class="actions"><button type="button" class="secondary" data-close autofocus>Отмена</button><button class="secondary danger">Очистить историю</button></div></form></dialog><dialog id="prizes-dialog" aria-labelledby="prizes-heading"><form id="prizes-form"><h2 id="prizes-heading">Призовые места</h2><label>Количество призовых мест<input id="prize-places" type="number" min="1" max="9999" step="1" required></label><p>Укажите приз для каждого места. Поля можно оставить пустыми.</p><div id="prize-fields"></div><div class="actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Сохранить</button></div></form></dialog><dialog id="backup-dialog" aria-labelledby="backup-heading"><form id="backup-form"><h2 id="backup-heading">Резервная копия игры</h2><p>Сохраните игроков, жизни, настройки и историю в JSON-файл. Восстановление заменит текущую игру.</p><div class="actions"><button id="backup-export" type="button" class="secondary">Скачать копию</button></div><label>Выберите файл копии<input id="backup-file" type="file" accept=".json,application/json" required></label><p class="error" id="backup-error" role="alert"></p><div class="actions"><button type="button" class="secondary" data-close>Закрыть</button><button class="primary">Восстановить игру</button></div></form></dialog><dialog id="winner-dialog" class="winner" aria-labelledby="winner-heading"><div class="confetti" aria-hidden="true"></div><div class="trophy" aria-hidden="true">🏆</div><h2 id="winner-heading">Победитель!</h2><p id="winner-name"></p><p id="winner-lives"></p><h3 class="places-title">Итоговые места</h3><p id="final-spins"></p><ol id="final-places" aria-label="Итоговые места"></ol><div class="result-actions"><button id="share-results" type="button" class="secondary">Поделиться итогами</button><button class="primary" data-close>Отлично!</button></div><p id="share-status" role="status"></p><textarea id="share-text" rows="5" aria-label="Итоги для копирования" readonly hidden></textarea></dialog><script>'use strict';
 const byId = id => document.getElementById(id);
-const colors = ['#7246c6','#a32969','#305ba9','#167869','#7a379c','#a65124','#404686','#9b3655'];
+const palettes = {
+  neon: {sectors:['#7246c6','#a32969','#305ba9','#167869','#7a379c','#a65124','#404686','#9b3655'],empty:'#33294d',lines:'#504266',rim:'#65547f'},
+  arcade: {sectors:['#236d51','#a43952','#246982','#906018','#547332','#574196','#913d22','#344e88'],empty:'#153c30',lines:'#3e705c',rim:'#70a78b'},
+  studio: {sectors:['#825c36','#784450','#416377','#69774c','#915436','#525b81','#76612a','#7f504a'],empty:'#c7ac82',lines:'#dfc6a0',rim:'#805b36'}
+};
+const pickTheme = v => Object.hasOwn(palettes,v) ? v : null;
+const queryTheme = pickTheme(new URLSearchParams(location.search).get('style'));
+let theme = queryTheme ?? 'neon';
+try { if (!queryTheme) theme = pickTheme(localStorage.getItem('wheel-v2-style')) ?? theme; } catch {}
+let colors = palettes[theme].sectors;
+document.documentElement.dataset.theme = theme;
+byId('theme').value = theme;
 const key = 'fortune-wheel-v2';
 const initial = () => ({players:[], history:[], round:1, duration:5, autoPause:3, winner:null, nextId:1, eliminated:[], spins:0, prizePlaces:1, prizes:[]});
 let state = initial();
@@ -143,13 +202,13 @@ function draw(players = active()) {
   const step = tau / (players.length || 1);
   const start = rotation - Math.PI / 2;
   if (!players.length) {
-    ctx.fillStyle = '#33294d';
+    ctx.fillStyle = palettes[theme].empty;
     ctx.beginPath();
     ctx.arc(0,0,radius,0,tau);
     ctx.fill();
     for (let index = 0; index < 8; index++) {
       const angle = index * tau / 8;
-      ctx.strokeStyle = '#504266';
+      ctx.strokeStyle = palettes[theme].lines;
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(0,0);
@@ -196,7 +255,7 @@ function draw(players = active()) {
   ctx.beginPath();
   ctx.arc(0,0,radius,0,tau);
   ctx.lineWidth = 10;
-  ctx.strokeStyle = players.length ? '#fff' : '#65547f';
+  ctx.strokeStyle = players.length ? '#fff' : palettes[theme].rim;
   ctx.stroke();
   ctx.restore();
 }
@@ -701,6 +760,15 @@ attachForm('backup-form', async event => {
 });
 render();
 
+byId('theme').addEventListener('change', () => {
+  theme = pickTheme(byId('theme').value) ?? 'neon';
+  colors = palettes[theme].sectors;
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('wheel-v2-style',theme); } catch {}
+  try { const url=new URL(location.href); url.searchParams.set('style',theme);history.replaceState(null,'',url); } catch {}
+  if (!spinning) draw();
+  document.querySelectorAll('#players .swatch').forEach((el,i) => {if (state.players[i]) el.style.background=color(state.players[i]);});
+});
 byId('clean').addEventListener('click', () => {
   const on = document.body.classList.toggle('clean');
   byId('clean').textContent = on ? 'Вернуть настройки' : 'Вид для стрима';
