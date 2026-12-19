@@ -54,12 +54,12 @@ body:not(.winter) :is(#holiday,#january),.winter #ordinary{display:none}
 /* Keep the prize gallery available beside the wheel after its original position scrolls away. */
 #prizeRail{display:none}
 @media(min-width:1050px){
-  body.winter main{max-width:1500px;--rail-width:clamp(170px,14vw,218px)}
+  body.winter main{max-width:1500px;--rail-width:clamp(216px,17.5vw,288px)}
   body.winter .layout{max-width:1100px;margin-inline:auto}
   body.winter.prizes-docked .layout{margin-left:calc(var(--rail-width) + 18px);margin-right:auto;width:calc(100% - var(--rail-width) - 18px)}
-  body.winter.prizes-docked #prizeRail{display:block;position:fixed;z-index:5;top:14px;left:max(16px,calc((100vw - 1500px)/2 + 30px));width:var(--rail-width);max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;padding:8px;box-sizing:border-box;border:1px solid #6ed7ff55;border-radius:16px;background:#071b30;box-shadow:0 12px 30px #0005}
-  #prizeRail h2{font-size:14px;text-align:center;margin:4px 0 8px;color:#e0f6ff}
-  #prizeRail .gallery{display:grid;grid-template-columns:1fr;margin:0;gap:6px}
+  body.winter.prizes-docked #prizeRail{display:block;position:fixed;z-index:5;top:14px;left:max(16px,calc((100vw - 1500px)/2 + 30px));width:var(--rail-width);max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;padding:12px;box-sizing:border-box;border:1px solid #6ed7ff55;border-radius:16px;background:#071b30;box-shadow:0 12px 30px #0005}
+  #prizeRail h2{font-size:18px;text-align:center;margin:4px 0 11px;color:#e0f6ff}
+  #prizeRail .gallery{display:grid;grid-template-columns:1fr;margin:0;gap:8px}
   #prizeRail .gallery span{grid-column:1}
 }
 /* Preview: focus is driven only by the spin lifecycle. */
