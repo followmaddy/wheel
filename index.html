@@ -841,17 +841,14 @@ function spin(skipPreflight = false) {
   lastSpin = {playerId:player.id, lives:player.lives, rotation:start, historyLength:state.history.length};
   const duration = state.duration * 1000;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const started = performance.now();
   spinning = true;
   render('Колесо крутится…');
-  function frame(now) {
-    const progress = Math.min(1,(now - started) / duration);
-    rotation = start + distance * (1 - (1 - progress) ** 2.65);
-    if (!reducedMotion || progress === 1) positionWheel();
-    if (progress < 1) {
-      requestAnimationFrame(frame);
-      return;
-    }
+  let completed = false;
+  function finishSpin() {
+    if (completed) return;
+    completed = true;
+    rotation = (start + distance) % tau;
+    positionWheel();
     const before = player.lives;
     player.lives--;
     player.hits = (player.hits ?? 0) + 1;
@@ -877,7 +874,36 @@ function spin(skipPreflight = false) {
       else if (auto) autoTimer = setTimeout(spin,state.autoPause * 1000);
     }, 1000);
   }
-  requestAnimationFrame(frame);
+  // Use the browser compositor for the entire rotation when available.
+  // Both ends of the curve have zero velocity: a gentle start and a natural stop.
+  const easing = 'cubic-bezier(0.18, 0, 0.28, 1)';
+  function fallbackSpin() {
+    const started = performance.now();
+    // Equivalent cubic Bezier interpolation for browsers without Web Animations.
+    const bezier = (t,a,b) => 3*(1-t)*(1-t)*t*a + 3*(1-t)*t*t*b + t*t*t;
+    function frame(now) {
+      const progress = Math.min(1,(now-started)/duration);
+      let lo=0, hi=1;
+      for(let i=0;i<18;i++){const mid=(lo+hi)/2;if(bezier(mid,.18,.28)<progress)lo=mid;else hi=mid;}
+      rotation = start + distance * bezier((lo+hi)/2,0,1);
+      positionWheel();
+      if(progress<1)requestAnimationFrame(frame);else finishSpin();
+    }
+    requestAnimationFrame(frame);
+  }
+  if(reducedMotion) {
+    setTimeout(finishSpin,duration);
+  } else if(typeof canvas.animate === 'function') {
+    try {
+      const motion=canvas.animate([{transform:'rotate('+start+'rad)'},{transform:'rotate('+(start+distance)+'rad)'}],{duration,easing,fill:'forwards'});
+      motion.finished.then(()=>{
+        rotation = start + distance;
+        positionWheel();
+        motion.cancel();
+        finishSpin();
+      },finishSpin);
+    } catch { fallbackSpin(); }
+  } else fallbackSpin();
 }
 attachForm('spin-form', () => {
   state.duration = byId('duration').valueAsNumber;
