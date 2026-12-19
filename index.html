@@ -832,7 +832,10 @@ function spin(skipPreflight = false) {
   if (skipPreflight !== true && !checkBeforeSpin()) return;
   const index = Math.floor(Math.random() * players.length);
   const player = players[index];
-  const target = -(index + 0.5) * tau / players.length;
+  // The participant is selected uniformly first; only the visual stop angle is randomized.
+  // Leave a narrow margin so the pointer never lands exactly on a sector boundary.
+  const sectorOffset = 0.06 + Math.random() * 0.88;
+  const target = -(index + sectorOffset) * tau / players.length;
   const start = rotation;
   const distance = ((target - start) % tau + tau) % tau + 5 * tau;
   lastSpin = {playerId:player.id, lives:player.lives, rotation:start, historyLength:state.history.length};
@@ -843,7 +846,7 @@ function spin(skipPreflight = false) {
   render('Колесо крутится…');
   function frame(now) {
     const progress = Math.min(1,(now - started) / duration);
-    rotation = start + distance * (1 - (1 - progress) ** 4);
+    rotation = start + distance * (1 - (1 - progress) ** 2.65);
     if (!reducedMotion || progress === 1) positionWheel();
     if (progress < 1) {
       requestAnimationFrame(frame);
