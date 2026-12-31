@@ -342,7 +342,16 @@ function nickInSector(name, step, radius) {
   }
   return {text:best,font,width,x:edge};
 }
-function draw(players = active()) {
+let hoverFrame=0;
+function previewSector(id){
+  if(spinning || highlighted!=null)return;
+  cancelAnimationFrame(hoverFrame);
+  hoverFrame=requestAnimationFrame(()=>{
+    hoverFrame=0;
+    if(!spinning && highlighted==null)draw(active(),id);
+  });
+}
+function draw(players = active(), accent = highlighted) {
   positionWheel();
   canvas.style.willChange = spinning ? "transform" : "";
   const center = canvas.width / 2;
@@ -380,8 +389,8 @@ function draw(players = active()) {
       ctx.lineWidth = players.length > 40 ? 1 : 3;
       ctx.stroke();
     }
-    if (highlighted != null && player.id !== highlighted) { ctx.fillStyle = '#080c2460'; ctx.fill(); }
-    if (player.id === highlighted) {
+    if (accent != null && player.id !== accent) { ctx.fillStyle = '#080c2460'; ctx.fill(); }
+    if (player.id === accent) {
       ctx.fillStyle = '#ffffff30';
       ctx.fill();
       ctx.strokeStyle = '#ffdb70';
@@ -644,12 +653,18 @@ function render(message, wheelPlayers) {
   byId('auto').disabled = !auto && (spinning || remaining.length < 3 || !!winner);
   byId('auto').textContent = auto ? 'Остановить автопрокрут' : 'Автопрокрут';
   byId('auto').setAttribute('aria-pressed', String(auto));
+  cancelAnimationFrame(hoverFrame);
+  hoverFrame=0;
   const list = byId('players');
   list.replaceChildren();
   if (!state.players.length) list.append(element('li','Добавьте игроков вручную или импортируйте список.','empty'));
   [...state.players].sort((a,b) => Number(b.lives > 0) - Number(a.lives > 0)).forEach(player => {
     const row = element('li',undefined,player.lives ? 'player' : 'player out');
     row.classList.toggle('highlighted', player.id === highlighted);
+    if(player.lives>0){
+      row.onpointerenter=e=>{if(e.pointerType!=='touch')previewSector(player.id)};
+      row.onpointerleave=row.onpointercancel=e=>{if(e.pointerType!=='touch')previewSector(null)};
+    }
     const swatch = element('span',undefined,'swatch');
     swatch.style.background = color(player);
     const hearts = lifeDisplay(player);
