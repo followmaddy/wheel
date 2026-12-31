@@ -1521,7 +1521,7 @@ byId('normalMode').addEventListener('click',updatePrizeRail);
 byId('snowMode').addEventListener('click',updatePrizeRail);
 updatePrizeRail();
 byId('localVersion').onclick=()=>{
- if(!spinning&&!auto) location.assign('../?mode='+(document.body.classList.contains('winter')?'winter':'normal'));
+ if(!spinning&&!auto) location.assign((/\/random\/(?:index\.html)?$/.test(location.pathname)?'../':'./')+'local.html?mode='+(document.body.classList.contains('winter')?'winter':'normal'));
 };
 const requestedMode=new URLSearchParams(location.search).get('mode');
 if(requestedMode==='winter'||(requestedMode!=='normal'&&lastMode()==='winter')){
