@@ -263,6 +263,31 @@ body.winter main{display:flow-root}
 </style>
 <dialog id="random-dialog" aria-labelledby="random-heading"><form id="random-form"><h2 id="random-heading">🎲 Источник случайных чисел</h2><p class="random-note">По умолчанию подключён общий ключ RANDOM.ORG+ с подписью. Для использования личного ключа введите его ниже. При ошибке жизнь не списывается. <a href="https://api.random.org/dashboard" target="_blank" rel="noopener noreferrer">Получить собственный API-ключ</a>.</p><label>Метод<select id="random-method"><option value="signed">Random.org+ · с проверяемой подписью</option><option value="basic">Random.org · обычный</option></select></label><label>API-ключ<input id="random-key" type="password" autocomplete="off" spellcheck="false" placeholder="Вставьте свой API-ключ" required></label><p class="random-note">Личный ключ сохраняется только в этом браузере, если включено запоминание. Он не шифруется и не попадает в историю, резервную копию или код сайта. Не включайте запоминание на общем компьютере. Бесплатная лицензия Developer предназначена только для тестов. <a href="https://api.random.org/pricing" target="_blank" rel="noopener noreferrer">Условия лицензий</a>.</p><label style="display:flex;align-items:center;gap:8px;margin:12px 0"><input id="random-remember" type="checkbox" checked style="width:auto;margin:0"> Запомнить ключ на этом устройстве</label><p id="random-config-error" class="random-error" role="alert"></p><div class="dialog-actions"><button id="random-forget" type="button" class="secondary">Забыть ключ</button><button type="button" class="secondary" data-close>Закрыть</button><button class="primary">Подключить</button></div></form></dialog>
 <dialog id="random-evidence-dialog" aria-labelledby="random-evidence-heading"><h2 id="random-evidence-heading">Журнал RANDOM.ORG</h2><p class="random-note">Порядок активных участников фиксируется до запроса. Число от 1 до N соответствует номеру игрока. Подпись подтверждает происхождение числа и привязку к хешу списка, но не исключает отмену прокрута организатором.</p><div id="random-evidence-list"></div><div class="dialog-actions"><button type="button" id="random-export" class="secondary">Скачать JSON</button><button type="button" class="primary" data-close>Закрыть</button></div></dialog>
+<style>
+.wheel-wrap{--metal:#ffe1a0;--shade:#8e5e30;--edge:#fff6da;isolation:isolate}
+.winter .wheel-wrap{--metal:#aee6fc;--shade:#456889;--edge:#f4feff}
+.wheel-wrap:before,.wheel-wrap:after{content:"";position:absolute;pointer-events:none;border-radius:50%}
+.wheel-wrap:before{inset:-1.6%;background:conic-gradient(from 25deg,var(--shade),var(--metal),var(--edge),var(--shade),var(--metal),var(--edge),var(--shade));box-shadow:0 3px 0 #07091c,0 8px 26px #05061973;z-index:-1}
+.wheel-wrap:after{inset:-1.25%;background:repeating-conic-gradient(#101025ab 0deg .45deg,transparent .45deg 5deg);mask:radial-gradient(closest-side,transparent 97.9%,black 98%);z-index:1}
+.wheel-wrap .hub{background:radial-gradient(ellipse at 35% 12%,#494464,#18162b 68%);color:var(--metal);border:2px solid var(--edge);box-shadow:0 0 0 3px var(--shade),inset 0 2px 6px #ffffff38,0 4px 12px #080718aa;cursor:pointer;z-index:2;overflow:hidden}
+.wheel-wrap .hub:focus-visible{outline:3px solid white;outline-offset:5px}
+.wheel-wrap .hub img{position:absolute;width:86%;height:86%;object-fit:contain;inset:7%}
+.wheel-wrap .pointer{transform-origin:50% 12%}
+.winter .wheel-wrap .pointer{top:-24px}
+.wheel-wrap canvas.lifted{position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:none;border-radius:0}
+#hubDialog{width:min(490px,94vw);max-height:88dvh;background:#171529;color:#f7f5ff;border:1px solid #ffffff36;border-radius:20px;padding:18px}
+#hubDialog header,#hubTabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#hubDialog header{justify-content:space-between}
+#hubDialog button{color:inherit;background:#ffffff10;border-radius:10px;padding:7px 10px;font-size:14px}
+#hubDialog button[aria-pressed=true]{background:#7047ce}
+#hubQuery{width:100%;margin-bottom:10px;color:white;background:#100e20}
+#hubGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;max-height:44dvh;overflow:auto}
+#hubGrid button{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;padding:6px}
+#hubGrid img{display:block;width:46px;height:46px;margin:0 auto 5px;object-fit:contain}
+#hubDialog button:hover{background:#64509b}
+#hubInfo{font-size:13px;color:#c6bedc;margin:12px 0}
+</style>
+<dialog id="hubDialog" aria-label="Смайл в центре колеса"><header><strong>Смайл в центре</strong><button type="button" id="hubClose" aria-label="Закрыть">✕</button></header><div id="hubTabs"></div><input id="hubQuery" maxlength="160" placeholder="Название или ссылка на смайл 7TV" aria-label="Поиск смайла"><div id="hubGrid"></div><p id="hubInfo" role="status"></p><button id="hubReset" type="button">Вернуть звезду ✦</button></dialog>
 <script>'use strict';
 const byId = id => document.getElementById(id);
 const regularColors = ['#713cdb','#a62669','#315cb8','#167468','#8727ad','#a64925','#414197','#982b4a'];
@@ -469,7 +494,7 @@ function lifeDisplay(player, showSpent = true) {
 function positionWheel(){canvas.style.transform = "rotate(" + rotation + "rad)";}
 const nickSegmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined,{granularity:'grapheme'}) : null;
 function nickInSector(name, step, radius) {
-  const edge=radius-28;
+  const edge=radius-46;
   const halfAngle=Math.min(step/2,Math.PI/2);
   const fontAt=size=>'700 '+size+'px Segoe UI, sans-serif';
   let width=0;
@@ -1081,6 +1106,45 @@ function reward(player,n,winner,done){
  award.showModal();
  if(auto)timer=setTimeout(()=>award.close(),Math.max(3500,state.autoPause*1000));
 }
+// Display only. The wheel animation and RANDOM.ORG outcome remain independent.
+const wheelFX=(()=>{
+ const wrap=canvas.parentElement, arrow=wrap.querySelector('.pointer');
+ const enabled=()=>!reducedMotionPreference.matches&&(!document.body.classList.contains('winter')||festiveMotionEnabled());
+ let kick,copy,rise;
+ function stop(){rise?.cancel();rise=null;kick?.cancel();kick=null;copy?.remove();copy=null}
+ function startTicks(start,distance,count,duration){
+  stop();
+  if(!enabled()||!arrow.animate)return;
+  const step=tau/count, frames=[{offset:0,transform:'rotate(0deg)'}];
+  let last=0;
+  // Invert the wheel's bezier Y at each boundary and recover its time from X.
+  const stride=Math.max(1,Math.ceil(distance/step/500));
+  for(let n=Math.floor(start/step)+1;n*step<start+distance;n+=stride){
+   const f=(n*step-start)/distance;
+   let a=0,b=1;
+   for(let i=0;i<16;i++){const u=(a+b)/2;if(u*u*(3-2*u)<f)a=u;else b=u}
+   const u=(a+b)/2,t=3*(1-u)**2*u*.18+3*(1-u)*u*u*.28+u**3;
+   if(t<=last||t>.996)continue;
+   const d=Math.min(105/duration,1-t);
+   for(const [p,deg] of [[0,0],[.24,-14],[.68,3],[1,0]])frames.push({offset:Math.min(1,t+d*p),transform:'rotate('+deg+'deg)'});
+   last=t+d;
+  }
+  kick=arrow.animate(frames,{duration,easing:'linear'});
+ }
+ function lift(count){
+  stop();
+  if(!enabled()||!canvas.animate||count<2)return;
+  // Only copy the wedge already under the pointer. No per-frame wheel redraw.
+  copy=document.createElement('canvas');copy.className='lifted';copy.setAttribute('aria-hidden','true');
+  copy.width=canvas.width;copy.height=canvas.height;
+  const c=copy.getContext('2d'),r=canvas.width/2;
+  c.translate(r,r);c.beginPath();c.moveTo(0,0);c.arc(0,0,r-6,-Math.PI/2-Math.PI/count,-Math.PI/2+Math.PI/count);c.closePath();c.clip();c.rotate(rotation);c.drawImage(canvas,-r,-r);
+  wrap.insertBefore(copy,arrow);
+  rise=arrow.animate([{transform:"translateY(0)"},{transform:"translateY(-13px)",offset:.27},{transform:"translateY(-12px)",offset:.39},{transform:"translateY(-12px)",offset:.82},{transform:"translateY(0)"}],{duration:975,easing:"ease-in-out",fill:"forwards"});
+  copy.animate([{transform:'translateY(0)'},{transform:'translateY(-4.3%)',offset:.27},{transform:'translateY(-3.7%)',offset:.39},{transform:'translateY(-3.7%)',offset:.82},{transform:'translateY(0)'}],{duration:975,easing:'ease-in-out',fill:'forwards'});
+ }
+ return {startTicks,lift,stop};
+})();
 async function spin(skipPreflight = false) {
   const players = active();
   if (spinning || players.length < 2 || state.winner) return;
@@ -1117,6 +1181,7 @@ async function spin(skipPreflight = false) {
   save();
   spinning = true;
   render('Колесо крутится…');
+  try{wheelFX.startTicks(start,distance,players.length,duration)}catch{}
   let completed = false;
   function finishSpin() {
     if (completed) return;
@@ -1146,9 +1211,11 @@ async function spin(skipPreflight = false) {
     spinResult = {name:player.name,before,after:player.lives,message,note};
     save();
     render(message, players);
+    try{wheelFX.lift(players.length)}catch{}
     setTimeout(() => {
       spinning = false;
       highlighted = null;
+      wheelFX.stop();
       render(message);
       if (!player.lives) reward(player,players.length,winner,()=>{
         if(winner) announce(winner);
@@ -1464,5 +1531,43 @@ if(requestedMode==='winter'||(requestedMode!=='normal'&&lastMode()==='winter')){
   try { localStorage.setItem(lastModeKey,'normal'); } catch {}
   restoreCheckpoint();
 }
+;(()=>{
+ const sets=[[["bac9tvBull","t","301142581"],["bac9tvGOLEM","t","301789477"],["bac9tvRobot","t","1900647"],["EZ","b","5590b223b344e2c42a9e28e3"],["Clap","b","55b6f480e66682f576dd94f5"],["KKomrade","b","56be9fd6d9ec6bf74424760d"],["pepeLaugh","b","59b73909b27c823d5b1f6052"],["PepeHands","b","59f27b3f4ebd8047f54dee29"],["PepoDance","b","5a6edb51f730010d194bdd46"],["Pepega","b","5aca62163e290877a25481ad"],["HACKERMANS","b","5b490e73cf46791f8491f6f4"],["PepegaAim","b","5d0d7140ca4f4b50240ff6b4"],["weirdChamp","b","5d20a55de1cfde376e532972"],["peepoClap","b","5d38aaa592fc550c2d5996b8"],["5Head","b","5d6096974932b21d9c332904"],["PogU","b","5e4e7a1f08b4447d56a92967"],["KEKW","b","5e9c6c187e090362f8b0b9e8"]],[["FamilyFriendly","t","emotesv2_b146c0188c6d4a5081543938394d2390"],["MyBad","t","emotesv2_46d3c66a10be4c12b007933fbee554c9"],["TrustNoOne","t","emotesv2_186c139761c74c3a8e42cae76486e149"],["SawThat","t","emotesv2_29eb26cf7c154bb9ab6ae0a65e0121f0"],["UnInstalled","t","emotesv2_a3ae70fe6d3048928c6fea2ce4f72e31"],["UNOWild","t","emotesv2_78e97af8c91b4564b67dfb44bd4fe2cb"],["UNOReverse","t","emotesv2_42bfaeaef5524da18a103fb556ead0f9"],["YappingDuck","t","emotesv2_bea88a2caa044e409c1b32ee0850b825"],["HmmFace","t","emotesv2_e455cf70a96e44db9da533b89d40f062"],["WhoaFace","t","emotesv2_688a35afcf564c7597940322074c73dd"],["ClapHands","t","emotesv2_cb4c93c8bef44ae6888cf239f98754b7"],["EWCcrush","t","emotesv2_91417441b2f24a5299ed7b2a1ce8e7b9"],["Yagoo","t","emotesv2_de2cc5fc92c645a29d0a4f40a9e7cde5"],["SipTime","t","emotesv2_ba5ae4be5c724ca59d649fa713ff0730"],["EleGiggle","t","emotesv2_cb0cec2c9975497fa093be1c3276dd92"],["FeverFighter","t","emotesv2_fc2f39b6a62c4d7e832993eab17547d2"],["WeDidThat","t","emotesv2_a7ab2c184e334d4a9784e6e5d51947f7"],["PewPewPew","t","emotesv2_587405136a8147148c77df74baaa1bf4"],["JinxLUL","t","emotesv2_4e1c5651219a462894aefa8b6720efc5"],["FeelsVi","t","emotesv2_4b51b45f35df4dd8ad45a611c9a9ec35"],["AmbessaLove","t","emotesv2_a829c76ca15f49a2bf71e1270f83fe83"],["EkkoChest","t","emotesv2_db169cf5364e4634b529eef8b0616d94"],["CaitThinking","t","emotesv2_50b3304bc0884c6792f13615db072a5c"],["Cinheimer","t","emotesv2_d351c5d5e9084402b30bc39eaa3d92ae"],["BratChat","t","emotesv2_f2fd474fbe964964b2570671575b39ea"],["BigSad","t","emotesv2_db3cd788399347a8b2ebfb8a85f5badb"],["GRASSLORD","t","emotesv2_973cf33af6e14a92b7c5b970a9d55afd"],["TWITH","t","emotesv2_5fa0f9da251941988f31b6d7632c021c"],["SUBtember","t","emotesv2_bfb533e2253044f3a77d0032b2354c0b"],["AnotherRecord","t","emotesv2_9eade28238d64e83b0219a9025d4692d"],["GoatEmotey","t","emotesv2_e41e4d6808224f25ae1fb625aa26de63"],["GoldPLZ","t","emotesv2_c1f4899e65cf4f53b2fd98e15733973a"],["TwitchConHYPE","t","emotesv2_13b6dd7f3a3146ef8dc10f66d8b42a96"],["PopNemo","t","emotesv2_5d523adb8bbb4786821cd7091e47da21"],["DinoDance","t","emotesv2_dcd06b30a5c24f6eb871e8f5edbd44f7"],["NewRecord","t","emotesv2_53f6a6af8b0e453d874bbefee49b3e73"],["SUBprise","t","emotesv2_fcbeed664f7c47d6ba3b57691275ef51"],["ImTyping","t","emotesv2_b0c6ccb3b12b4f99a9cc83af365a09f1"],["Shush","t","emotesv2_819621bcb8f44566a1bd8ea63d06c58f"],["MyAvatar","t","emotesv2_c0c9c932c82244ff920ad2134be90afb"],["PizzaTime","t","emotesv2_f202746ed88f4e7c872b50b1f7fd78cc"],["LaundryBasket","t","emotesv2_ecb0bfd49b3c4325864b948d46c8152b"],["ModLove","t","emotesv2_a2dfbbbbf66f4a75b0f53db841523e6c"],["Jebasted","t","emotesv2_031bf329c21040a897d55ef471da3dd3"],["TransgenderPride","t","307827377"],["PansexualPride","t","307827370"],["NonbinaryPride","t","307827356"],["LesbianPride","t","307827340"],["IntersexPride","t","307827332"],["GenderFluidPride","t","307827326"],["GayPride","t","307827321"],["BisexualPride","t","307827313"],["AsexualPride","t","307827267"],["PogChamp","t","305954156"],["GlitchNRG","t","304489309"],["GlitchLit","t","304489128"],["StinkyGlitch","t","304486324"],["GlitchCat","t","304486301"],["FootGoal","t","302628617"],["FootYellow","t","302628613"],["FootBall","t","302628600"],["BlackLivesMatter","t","302537250"],["ExtraLife","t","302426269"],["VirtualHug","t","301696583"],["R-)","t","555555600"],["R)","t","555555599"],[";-p","t","555555598"],[";p","t","555555597"],[";-P","t","555555596"],[";P","t","555555595"],[":-p","t","555555594"],[":p","t","555555593"],[":-P","t","555555592"],[":P","t","555555591"],[";-)","t","555555590"],[";)","t","555555589"],[":-\\","t","555555588"],[":\\","t","555555587"],[":-/","t","555555586"],[":/","t","555555585"],["\u003c3","t","555555584"],[":-o","t","555555583"],[":o","t","555555582"],[":-O","t","555555581"],[":O","t","555555580"],["8-)","t","555555579"],["B-)","t","555555578"],["B)","t","555555577"],["o.o","t","555555576"],["o_o","t","555555575"],["o.O","t","555555574"],["o_O","t","555555573"],["O.O","t","555555572"],["O_O","t","555555571"],["O.o","t","555555570"],["O_o","t","555555569"],[":-Z","t","555555568"],[":Z","t","555555567"],[":-z","t","555555566"],[":z","t","555555565"],[":-|","t","555555564"],[":|","t","555555563"],[">(","t","555555562"],[":-D","t","555555561"],[":D","t","555555560"],[":-(","t","555555559"],[":(","t","555555558"],[":-)","t","555555557"],["BOP","t","301428702"],["SingsNote","t","300116350"],["SingsMic","t","300116349"],["TwitchSings","t","300116344"],["SoonerLater","t","2113050"],["HolidayTree","t","1713825"],["HolidaySanta","t","1713822"],["HolidayPresent","t","1713819"],["HolidayLog","t","1713816"],["HolidayCookie","t","1713813"],["PixelBob","t","1547903"],["FBPenalty","t","1441289"],["FBChallenge","t","1441285"],["FBCatch","t","1441281"],["FBBlock","t","1441276"],["FBSpiral","t","1441273"],["FBPass","t","1441271"],["FBRun","t","1441261"],["MaxLOL","t","1290325"],["TwitchRPG","t","1220086"],["PinkMercy","t","1003190"],["MercyWing2","t","1003189"],["MercyWing1","t","1003187"],["PartyHat","t","965738"],["EarthDay","t","959018"],["TombRaid","t","864205"],["PopCorn","t","724216"],["FBtouchdown","t","626795"],["TPFufun","t","508650"],["TwitchVotes","t","479745"],["DarkMode","t","461298"],["HSWP","t","446979"],["HSCheers","t","444572"],["PowerUpL","t","425688"],["PowerUpR","t","425671"],["LUL","t","425618"],["EntropyWins","t","376765"],["TPcrunchyroll","t","323914"],["TwitchUnity","t","196892"],["Squid4","t","191767"],["Squid3","t","191764"],["Squid2","t","191763"],["Squid1","t","191762"],["CrreamAwk","t","191313"],["CarlSmile","t","166266"],["TwitchLit","t","166263"],["TehePelo","t","160404"],["TearGlove","t","160403"],["SabaPing","t","160402"],["PunOko","t","160401"],["KonCha","t","160400"],["Kappu","t","160397"],["InuyoFace","t","160396"],["BigPhish","t","160395"],["BegWan","t","160394"],["ThankEgg","t","160392"],["MorphinTime","t","156787"],["TheIlluminati","t","145315"],["TBAngel","t","143490"],["MVGame","t","142140"],["NinjaGrumpy","t","138325"],["PartyTime","t","135393"],["RlyTho","t","134256"],["UWot","t","134255"],["YouDontSay","t","134254"],["KAPOW","t","133537"],["ItsBoshyTime","t","133468"],["CoolStoryBob","t","123171"],["TriHard","t","120232"],["SuperVinlin","t","118772"],["FreakinStinkin","t","117701"],["Poooound","t","117484"],["CurseLit","t","116625"],["BatChest","t","115234"],["BrainSlug","t","115233"],["PrimeMe","t","115075"],["StrawBeary","t","114876"],["RaccAttack","t","114870"],["UncleNox","t","114856"],["WTRuck","t","114847"],["TooSpicy","t","114846"],["Jebaited","t","114836"],["DogFace","t","114835"],["BlargNaut","t","114738"],["TakeNRG","t","112292"],["GivePLZ","t","112291"],["imGlitch","t","112290"],["pastaThat","t","112289"],["copyThis","t","112288"],["UnSane","t","111792"],["DatSheffy","t","111700"],["TheTarFu","t","111351"],["PicoMause","t","111300"],["TinyFace","t","111119"],["DxCat","t","110734"],["RuleFive","t","107030"],["VoteNay","t","106294"],["VoteYea","t","106293"],["PJSugar","t","102556"],["DoritosChip","t","102242"],["OpieOP","t","100590"],["FutureMan","t","98562"],["ChefFrank","t","90129"],["StinkyCheese","t","90076"],["NomNom","t","90075"],["SmoocherZ","t","89945"],["cmonBruh","t","84608"],["KappaWealth","t","81997"],["MikeHogu","t","81636"],["VoHiYo","t","81274"],["KomodoHype","t","81273"],["SeriousSloth","t","81249"],["OSFrog","t","81248"],["OhMyDog","t","81103"],["KappaClaus","t","74510"],["KappaRoss","t","70433"],["MingLee","t","68856"],["SeemsGood","t","64138"],["twitchRaid","t","62836"],["bleedPurple","t","62835"],["duDudu","t","62834"],["riPepperonis","t","62833"],["NotLikeThis","t","58765"],["DendiFace","t","58135"],["CoolCat","t","58127"],["KappaPride","t","55338"],["ShadyLulu","t","52492"],["ArgieB8","t","51838"],["CorgiDerp","t","49106"],["PraiseIt","t","38586"],["TTours","t","38436"],["mcaT","t","35063"],["NotATK","t","34875"],["HeyGuys","t","30259"],["Mau5","t","30134"],["PRChase","t","28328"],["WutFace","t","28087"],["BuddhaBar","t","27602"],["PermaSmug","t","27509"],["panicBasket","t","22998"],["BabyRage","t","22639"],["HassaanChop","t","20225"],["TheThing","t","7427"],["RitzMitz","t","4338"],["YouWHY","t","4337"],["PipeHype","t","4240"],["BrokeBack","t","4057"],["ANELE","t","3792"],["PanicVis","t","3668"],["GrammarKing","t","3632"],["PeoplesChamp","t","3412"],["SoBayed","t","1906"],["BigBrother","t","1904"],["Keepo","t","1902"],["Kippa","t","1901"],["RalpherZ","t","1900"],["TF2John","t","1899"],["ThunBeast","t","1898"],["WholeWheat","t","1896"],["DAESuppy","t","973"],["FailFish","t","360"],["HotPokket","t","357"],["4Head","t","354"],["ResidentSleeper","t","245"],["FUNgineer","t","244"],["PMSTwin","t","92"],["ShazBotstix","t","87"],["AsianGlow","t","74"],["DBstyle","t","73"],["BloodTrail","t","69"],["OneHand","t","66"],["FrankerZ","t","65"],["SMOrc","t","52"],["ArsonNoSexy","t","50"],["PunchTrees","t","47"],["SSSsss","t","46"],["Kreygasm","t","41"],["KevinTurtle","t","40"],["PJSalt","t","36"],["SwiftRage","t","34"],["DansGame","t","33"],["GingerPower","t","32"],["BCWarrior","t","30"],["MrDestructoid","t","28"],["JonCarnage","t","26"],["Kappa","t","25"],["RedCoat","t","22"],["TheRinger","t","18"],["StoneLightning","t","17"],["OptimizePrime","t","16"],["JKanStyle","t","15"],["R)","t","14"],[";P","t","13"],[":P","t","12"],[";)","t","11"],[":/","t","10"],["\u003c3","t","9"],[":O","t","8"],["B)","t","7"],["O_o","t","6"],[":|","t","5"],[">(","t","4"],[":D","t","3"],[":(","t","2"],[":)","t","1"]],[["Yohoho","s","01G9616FRG000E1TFQ6V2HEDN5"],["SteerR","s","01FHPDFPMG000DWASEV07BSCYM"],["gachiGASM","s","01FAKVAFMR0002EV4FV3363QF2"],["BasedGod","s","01GF45RANR000BJ4F8N4T65B56"],["FeelsDankMan","s","01GCVYQFF00002V2TK95VWTGZJ"],["GuitarTime","s","01GFB08JM800048HXB8RN3PMP7"],["WAYTOODANK","s","01F6SNN2NG00084KDG590K6YRK"],["PartyParrot","s","01FKXHN0JR0008TM5NY9QEGD84"],["AYAYA","s","01FA841T9R000F2KCFA5ASYWAG"],["RoxyPotato","s","01GF404SJ00003T6Y8KR7ZM4MK"],["Stare","s","01GG6EVR5R000B459ANBH4M6FV"],["ppL","s","01GGAMJWSG0001NC1SF5SDCFW9"],["FeelsWeirdMan","s","01GGAKCS280008AF0TWTNXK2SH"],["RebeccaBlack","s","01GGAKN5M000098X2GFGCJZ597"],["AlienDance","s","01GGA4YJ1R000BT5S1SGB5R6SH"],["ApuApustaja","s","01GGADZG4R000CAJR0D0T9BH4T"],["peepoHappy","s","01GCW60HF80003A7ECGBKF859Y"],["TeaTime","s","01G9AGGDRG0006S00GNJ9A7QGV"],["nymnCorn","s","01GG9WP44G000FWPXTYK1WDBBX"],["Gayge","s","01GFTWJ7KG00022FWD35EPD4HV"],["RareParrot","s","01GGD25D78000E68Y0SMG8N3NP"],["reckH","s","01GGDBRS58000860W7SB7T2V97"],["FeelsOkayMan","s","01GGDZV0XG0001ENW3ENFENBF2"],["EZ","s","01GCVYNF0G000D8RDSXFWM2E0J"],["Clap","s","01GHE0JD4G000AV9TSJ0TJ6D67"],["Clap2","s","01GHE0M4SR00034HG5MZR2X7BV"],["NogTime","s","01GGDACQ08000FBB7GE29WW7TH"],["FeelsStrongMan","s","01FM1BBX9R0004X8QJ9S80KVB7"],["PianoTime","s","01GHHBXA4800011SVJZ1B014HF"],["forsenPls","s","01HG96VEBG000ATKRE5Q3CJMDE"],["(7TV)","s","01GGD3K71G0004EJF7M2PNQQJJ"],["PETPET","s","01HFZ67YMR000DHPKFNKZQA9FD"],["CookieTime","s","01GGDQVTX0000EN77774EBYXYP"],["PepePls","s","01HEGSR5HR0006REJ2K5EANG13"],["peepoPls","s","01HEB5S9C0000CZHS2ZR11AF3Z"],["BillyApprove","s","01GJMSXETR000B7KWN3FNPZGDK"],["SnowTime","s","01GHV49NXG00005FMK0N2AHBQM"],["gachiBASS","s","01GJ2V6YQR0003D82R4NK44ZSA"],["BibleThump","s","01JDPVJQV0FSGYTB7TRRHW9HTZ"],["nanaAYAYA","s","01JDPY755RN8B56VVECR9213J8"],["sevenTV","s","01JDPVG2J5ASWJ89GZWSMAM9BF"],["aceStare","s","01KB0GW16Z65FFJZ6FJD1RW4ZH"],["glorp","s","01JBHV8XW010J41MMEJ0HEVXGE"],["peepoSad","s","01KBFPZS043H70H5DQ7W1PA6XQ"],["7Cinema","s","01M7E6AF64KKE728WCMJQ8M9R1"],["xdx","s","01M6CBXQYS7YZ9DSBPC9RXQ6MR"]]], names=['Вася Скорость','Twitch','7TV'],hub=canvas.parentElement.querySelector('.hub'),dlg=byId('hubDialog'),q=byId('hubQuery'),grid=byId('hubGrid'),info=byId('hubInfo'),tabs=byId('hubTabs'),storage='wheel.random.hub.v1';
+ let tab=0;
+ const valid=e=>Array.isArray(e)&&typeof e[0]==='string'&&e[0].length<=100&&['t','b','s'].includes(e[1])&&/^[a-zA-Z0-9_-]{1,64}$/.test(e[2]);
+ function icon(e){
+  const [name,kind,id]=e,img=new Image();img.referrerPolicy='no-referrer';img.alt='';img.loading='lazy';
+  img.src=kind==='t'?'https://static-cdn.jtvnw.net/emoticons/v2/'+id+'/default/dark/3.0':kind==='s'?'https://cdn.7tv.app/emote/'+id+'/3x.webp':'https://cdn.betterttv.net/emote/'+id+'/3x';
+  return img;
+ }
+ function show(e){
+  hub.replaceChildren('✦');
+  if(!valid(e))return;
+  const img=icon(e);img.loading='eager';img.onerror=()=>{if(img.parentElement===hub)hub.replaceChildren('✦')};hub.replaceChildren(img)
+ }
+ function choose(e){
+  show(e);try{if(e)localStorage.setItem(storage,JSON.stringify(e));else localStorage.removeItem(storage)}catch{}
+  dlg.close()
+ }
+ function paint(){
+  const term=q.value.trim(),direct=term.match(/^https:\/\/(?:7tv\.(?:app|io)\/emotes|cdn\.7tv\.app\/emote)\/([a-zA-Z0-9]{24,26})(?:\/[^?]*)?(?:\?.*)?$/);
+  let rows=direct?[['7TV','s',direct[1]]]:sets[tab].filter(e=>e[0].toLowerCase().includes(term.toLowerCase()));
+  grid.replaceChildren();grid.scrollTop=0;
+  for(const e of rows){
+   const b=document.createElement('button'),img=icon(e);b.type='button';b.disabled=true;b.title=e[0]+' · '+({t:'Twitch',s:'7TV',b:'BetterTTV'})[e[1]];
+   img.onload=()=>b.disabled=false;img.onerror=()=>{b.title='Смайл недоступен';img.replaceWith('× ')};
+   b.append(img,e[0]);b.onclick=()=>choose(e);grid.append(b)
+  }
+  info.textContent=rows.length?(direct?'Нажми на смайл для выбора':tab===0?'Twitch и BetterTTV · BAC9CKOPOCTb':'Смайлов: '+rows.length):'Нет совпадений. Вставь ссылку на смайл 7TV.';
+  [...tabs.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===tab)))
+ }
+ names.forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{tab=i;q.value='';paint()};tabs.append(b)});
+ q.oninput=paint;byId('hubClose').onclick=()=>dlg.close();byId('hubReset').onclick=()=>choose(null);
+ hub.setAttribute('role','button');hub.tabIndex=0;hub.setAttribute('aria-label','Выбрать смайл в центре');hub.title='Выбрать смайл';
+ hub.onclick=()=>{if(!spinning&&!auto){dlg.showModal();q.value='';paint()}};
+ hub.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();hub.click()}};
+ dlg.addEventListener('keydown',e=>e.stopPropagation());
+ try{show(JSON.parse(localStorage.getItem(storage)))}catch{}
+})();
 </script></body></html>
 
