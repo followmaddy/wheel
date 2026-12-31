@@ -1131,14 +1131,17 @@ const wheelFX=(()=>{
   }
   kick=arrow.animate(frames,{duration,easing:'linear'});
  }
- function lift(count){
+ function lift(count,index){
   stop();
   if(!enabled()||!canvas.animate||count<2)return;
   // Only copy the wedge already under the pointer. No per-frame wheel redraw.
   copy=document.createElement('canvas');copy.className='lifted';copy.setAttribute('aria-hidden','true');
   copy.width=canvas.width;copy.height=canvas.height;
   const c=copy.getContext('2d'),r=canvas.width/2;
-  c.translate(r,r);c.beginPath();c.moveTo(0,0);c.arc(0,0,r-6,-Math.PI/2-Math.PI/count,-Math.PI/2+Math.PI/count);c.closePath();c.clip();c.rotate(rotation);c.drawImage(canvas,-r,-r);
+  const edge=index*tau/count-Math.PI/2;
+  c.translate(r,r);c.rotate(rotation);
+  c.beginPath();c.moveTo(0,0);c.arc(0,0,r-6,edge,edge+tau/count);c.closePath();c.clip();
+  c.drawImage(canvas,-r,-r);
   wrap.insertBefore(copy,arrow);
   rise=arrow.animate([{transform:"translateY(0)"},{transform:"translateY(-13px)",offset:.27},{transform:"translateY(-12px)",offset:.39},{transform:"translateY(-12px)",offset:.82},{transform:"translateY(0)"}],{duration:975,easing:"ease-in-out",fill:"forwards"});
   copy.animate([{transform:'translateY(0)'},{transform:'translateY(-4.3%)',offset:.27},{transform:'translateY(-3.7%)',offset:.39},{transform:'translateY(-3.7%)',offset:.82},{transform:'translateY(0)'}],{duration:975,easing:'ease-in-out',fill:'forwards'});
@@ -1168,8 +1171,8 @@ async function spin(skipPreflight = false) {
   randomStatus('RANDOM.ORG · число '+proof.value+' из '+players.length+(proof.signature?' · подписано':''));
   const index=proof.value-1;
   const player=players[index];
-  // Use only the selected number; land at the center of the selected sector.
-  const sectorOffset=0.5;
+  // The draw is final. Only the visual landing position varies.
+  const sectorOffset = 0.06 + Math.random() * 0.88;
   const target = -(index + sectorOffset) * tau / players.length;
   const start = rotation;
   const distance = ((target - start) % tau + tau) % tau + 5 * tau;
@@ -1211,7 +1214,7 @@ async function spin(skipPreflight = false) {
     spinResult = {name:player.name,before,after:player.lives,message,note};
     save();
     render(message, players);
-    try{wheelFX.lift(players.length)}catch{}
+    try{wheelFX.lift(players.length,index)}catch{}
     setTimeout(() => {
       spinning = false;
       highlighted = null;
