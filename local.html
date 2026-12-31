@@ -1132,6 +1132,15 @@ function picture(box,n){
  if(n<=15 && n<=state.prizePlaces && state.prizes[n-1]===januaryPrizes[n-1])
  box.append(document.querySelectorAll('.gallery .art')[n<=3?n-1:n<=10?3:4].cloneNode(true));
 }
+// Discard rapid manual starts; automatic timers call spin() directly.
+let manualStartAfter=0;
+function guardManualStart(){manualStartAfter=performance.now()+400}
+function dismissAward(){
+ if(!award.open)return;
+ guardManualStart();
+ award.close();
+}
+award.addEventListener('cancel',guardManualStart);
 function reward(player,n,winner,done){
  byId('awardName').textContent=player.name;
  byId('awardRank').textContent=n+'-е место';
@@ -1140,7 +1149,7 @@ function reward(player,n,winner,done){
  byId('awardNext').textContent=winner?'Показать победителя':'Продолжить';
  let timer;
  award.onclose=()=>{clearTimeout(timer);done()};
- award.onclick=event=>{event.stopPropagation();if(award.open)award.close()};
+ award.onclick=event=>{event.stopPropagation();dismissAward()};
  award.showModal();
  if(auto)timer=setTimeout(()=>award.close(),Math.max(3500,state.autoPause*1000));
 }
@@ -1241,7 +1250,7 @@ document.addEventListener('keydown',event=>{
      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)return;
   if(award.open){
     event.preventDefault();
-    if(!event.repeat)award.close();
+    if(!event.repeat)dismissAward();
     return;
   }
   const el=event.target;
@@ -1251,6 +1260,7 @@ document.addEventListener('keydown',event=>{
   if(!event.repeat && !spinning && !auto && !byId('spin').disabled)byId('spin').click();
 });
 attachForm('spin-form', () => {
+  if(performance.now()<manualStartAfter)return;
   state.duration = byId('duration').valueAsNumber;
   spin();
 });
@@ -1259,6 +1269,7 @@ function stopAuto() {
   clearTimeout(autoTimer);
 }
 byId('auto').onclick = () => {
+  if(!auto && performance.now()<manualStartAfter)return;
   if (auto) {
     stopAuto();
     if (spinning) {
