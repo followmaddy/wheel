@@ -261,7 +261,7 @@ body.winter main{display:flow-root}
 <dialog id="delete-dialog"><form id="delete-form"><h2>Удалить всех игроков?</h2><p>Список игроков и колесо очистятся. История жизней сохранится.</p><p id="delete-summary" class="confirm-summary"></p><div class="actions"><button type="button" class="secondary" data-close autofocus>Отмена</button><button class="secondary danger">Удалить всех</button></div></form></dialog><dialog id="clear-history-dialog"><form id="clear-history-form"><h2>Очистить историю жизней?</h2><p>Все записи истории будут удалены.</p><div class="actions"><button type="button" class="secondary" data-close autofocus>Отмена</button><button class="secondary danger">Очистить историю</button></div></form></dialog><dialog id="prizes-dialog" aria-labelledby="prizes-heading"><form id="prizes-form"><h2 id="prizes-heading">Призовые места</h2><button type="button" class="secondary" id="january">Подставить 15 призов на 5 января</button><label>Количество призовых мест<input id="prize-places" type="number" min="1" max="9999" step="1" required></label><p>Укажите приз для каждого места. Поля можно оставить пустыми.</p><div id="prize-fields"></div><div class="actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary">Сохранить</button></div></form></dialog><dialog id="backup-dialog" aria-labelledby="backup-heading"><form id="backup-form"><h2 id="backup-heading">Резервная копия игры</h2><p>Сохраните игроков, жизни, настройки и историю в JSON-файл. Восстановление заменит текущую игру.</p><div class="actions"><button id="backup-export" type="button" class="secondary">Скачать копию</button></div><label>Выберите файл копии<input id="backup-file" type="file" accept=".json,application/json" required></label><p class="error" id="backup-error" role="alert"></p><div class="actions"><button type="button" class="secondary" data-close>Закрыть</button><button class="primary">Восстановить игру</button></div></form></dialog><dialog id="winner-dialog" class="winner" aria-labelledby="winner-heading"><div class="confetti" aria-hidden="true"></div><div class="trophy" aria-hidden="true">🏆</div><div class="result-hero"><div class="hero-info"><p id="result-mode" class="result-kicker"></p><h2 id="winner-heading">Итоги розыгрыша</h2><p id="winner-name"></p><p id="winner-prize"></p><p id="winner-lives"></p></div></div><div class="result-metrics"><div><strong id="final-count"></strong><span>Участников</span></div><div><strong id="final-spins"></strong><span>Прокрутов</span></div><div><strong id="final-prize-count"></strong><span>Призовых мест</span></div></div><h3 class="places-title">Итоговые места</h3><ol id="final-places" aria-label="Итоговые места"></ol><div class="result-actions"><button id="export-png" type="button" class="secondary">Скачать PNG</button><button id="export-csv" type="button" class="secondary">Скачать CSV</button><button id="share-results" type="button" class="secondary">Копировать итоги</button><button class="primary" data-close>Закрыть</button></div><p id="share-status" role="status"></p><textarea id="share-text" rows="5" aria-label="Итоги для копирования" readonly hidden></textarea></dialog><style>
 .random-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}.random-toolbar span{font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}.random-note{font-size:.85rem;line-height:1.55}.random-note a{color:inherit;text-decoration:underline}.random-error{color:#d74c70;overflow-wrap:anywhere;line-height:1.45}.random-record{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;overflow-wrap:anywhere}.random-record small{display:block;margin:4px 0 8px;color:var(--muted)}#random-evidence-list{max-height:50vh;overflow:auto}#random-key{width:100%;margin:7px 0}#random-method{width:100%;margin:7px 0;padding:10px;border-radius:8px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line)}#random-method option{color:#221a38;background:#fff}.winter .random-toolbar span,.winter .random-note,.winter .random-record small{color:#bcd7eb}.winter .random-record{border-color:#9bd9ff36}.winter .random-error{color:#ffb1c2}
 </style>
-<dialog id="random-dialog" aria-labelledby="random-heading"><form id="random-form"><h2 id="random-heading">🎲 Источник случайных чисел</h2><p class="random-note">Эта отдельная версия использует только официальный API RANDOM.ORG. При ошибке жизнь не списывается. <a href="https://api.random.org/dashboard" target="_blank" rel="noopener noreferrer">Получить собственный API-ключ</a>.</p><label>Метод<select id="random-method"><option value="signed">Random.org+ · с проверяемой подписью</option><option value="basic">Random.org · обычный</option></select></label><label>API-ключ<input id="random-key" type="password" autocomplete="off" spellcheck="false" placeholder="Вставьте свой API-ключ" required></label><p class="random-note">Ключ хранится только до обновления страницы, не попадает в историю или резервную копию. Бесплатная лицензия Developer предназначена только для тестов. <a href="https://api.random.org/pricing" target="_blank" rel="noopener noreferrer">Условия лицензий</a>.</p><p id="random-config-error" class="random-error" role="alert"></p><div class="dialog-actions"><button type="button" class="secondary" data-close>Закрыть</button><button class="primary">Подключить</button></div></form></dialog>
+<dialog id="random-dialog" aria-labelledby="random-heading"><form id="random-form"><h2 id="random-heading">🎲 Источник случайных чисел</h2><p class="random-note">Эта отдельная версия использует только официальный API RANDOM.ORG. При ошибке жизнь не списывается. <a href="https://api.random.org/dashboard" target="_blank" rel="noopener noreferrer">Получить собственный API-ключ</a>.</p><label>Метод<select id="random-method"><option value="signed">Random.org+ · с проверяемой подписью</option><option value="basic">Random.org · обычный</option></select></label><label>API-ключ<input id="random-key" type="password" autocomplete="off" spellcheck="false" placeholder="Вставьте свой API-ключ" required></label><p class="random-note">Ключ сохраняется только в этом браузере, если включено запоминание. Он не шифруется и не попадает в историю, резервную копию или код сайта. Не включайте запоминание на общем компьютере. Бесплатная лицензия Developer предназначена только для тестов. <a href="https://api.random.org/pricing" target="_blank" rel="noopener noreferrer">Условия лицензий</a>.</p><label style="display:flex;align-items:center;gap:8px;margin:12px 0"><input id="random-remember" type="checkbox" checked style="width:auto;margin:0"> Запомнить ключ на этом устройстве</label><p id="random-config-error" class="random-error" role="alert"></p><div class="dialog-actions"><button id="random-forget" type="button" class="secondary">Забыть ключ</button><button type="button" class="secondary" data-close>Закрыть</button><button class="primary">Подключить</button></div></form></dialog>
 <dialog id="random-evidence-dialog" aria-labelledby="random-evidence-heading"><h2 id="random-evidence-heading">Журнал RANDOM.ORG</h2><p class="random-note">Порядок активных участников фиксируется до запроса. Число от 1 до N соответствует номеру игрока. Подпись подтверждает происхождение числа и привязку к хешу списка, но не исключает отмену прокрута организатором.</p><div id="random-evidence-list"></div><div class="dialog-actions"><button type="button" id="random-export" class="secondary">Скачать JSON</button><button type="button" class="primary" data-close>Закрыть</button></div></dialog>
 <script>'use strict';
 const byId = id => document.getElementById(id);
@@ -275,7 +275,23 @@ let colors=regularColors;
 const januaryPrizes = ['Survival Knife | Marble Fade (FN)','Huntsman Knife | Lore (FT)','Classic Knife | Boreal Forest (FT)',...Array(7).fill('Прокачка на 1 000 ₽'),...Array(5).fill('Кейс за 322 ₽')];
 const initial = () => ({players:[], history:[], round:1, duration:5, autoPause:3, winner:null, nextId:1, eliminated:[], spins:0, prizePlaces:1, prizes:[]});
 let state = initial();
-let randomKey = '', randomMethod = 'signed', randomNextRequestAt = 0;
+let randomKey = '', randomMethod = 'signed', randomNextRequestAt = 0, randomRemember = true;
+const randomStorageKey = 'fortune-random-wheel:api-config-v1';
+const validRandomKey = key => typeof key==='string' && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(key);
+try {
+  const saved = JSON.parse(localStorage.getItem(randomStorageKey));
+  if (saved && validRandomKey(saved.key)) {
+    randomKey = saved.key;
+    randomMethod = saved.method==='basic'?'basic':'signed';
+  }
+} catch {}
+function persistRandomConfig(remember) {
+  try {
+    if (remember) localStorage.setItem(randomStorageKey,JSON.stringify({key:randomKey,method:randomMethod}));
+    else localStorage.removeItem(randomStorageKey);
+    return true;
+  } catch {return false;}
+}
 const randomEndpoint = 'https://api.random.org/json-rpc/4/invoke';
 const randomWait = ms => new Promise(resolve => setTimeout(resolve,ms));
 function randomStatus(message) {
@@ -284,6 +300,8 @@ function randomStatus(message) {
 function openRandomConfig() {
   byId('random-method').value=randomMethod;
   byId('random-key').value=randomKey;
+  byId('random-remember').checked=randomRemember;
+  byId('random-forget').disabled=!randomKey;
   byId('random-config-error').textContent='';
   byId('random-dialog').showModal();
 }
@@ -292,16 +310,36 @@ byId('random-form').addEventListener('submit',event=>{
   event.preventDefault();
   if(spinning||auto)return;
   const candidate=byId('random-key').value.trim();
-  if(!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(candidate)){
+  if(!validRandomKey(candidate)){
     byId('random-config-error').textContent='Введите API-ключ в формате UUID.';return;
   }
   randomKey=candidate;
   randomMethod=byId('random-method').value==='basic'?'basic':'signed';
+  randomRemember=byId('random-remember').checked;
+  if(!persistRandomConfig(randomRemember)){
+    byId('random-config-error').textContent='Не удалось изменить сохранённый ключ. Проверьте настройки хранения данных браузера.';
+    randomStatus('RANDOM.ORG · ключ задан только для текущей страницы');
+    return;
+  }
   byId('random-dialog').close();
   byId('random-key').value='';
-  randomStatus('RANDOM.ORG · ключ задан, проверка при первом прокруте');
+  randomStatus('RANDOM.ORG · ключ '+(randomRemember?'сохранён':'подключён до обновления страницы')+', проверка при первом прокруте');
 });
 byId('random-dialog').addEventListener('close',()=>{byId('random-key').value='';});
+byId('random-forget').onclick=()=>{
+  if(spinning||auto)return;
+  if(!persistRandomConfig(false)){
+    byId('random-config-error').textContent='Не удалось удалить сохранённый ключ. Очистите данные этого сайта в браузере.';
+    return;
+  }
+  randomKey='';randomNextRequestAt=0;randomRemember=true;
+  byId('random-key').value='';
+  byId('random-forget').disabled=true;
+  byId('random-remember').checked=true;
+  byId('random-config-error').textContent='';
+  randomStatus('RANDOM.ORG · ключ удалён');
+};
+randomStatus();
 async function randomRpc(method,params) {
   const id=crypto.randomUUID();
   const controller=new AbortController();
