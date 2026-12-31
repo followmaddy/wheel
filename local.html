@@ -1032,6 +1032,23 @@ function spin(skipPreflight = false) {
     } catch { fallbackSpin(); }
   } else fallbackSpin();
 }
+// One physical press, one action. Let editors and other controls handle their own keys.
+byId('spin').setAttribute('aria-keyshortcuts','Space');
+byId('awardNext').setAttribute('aria-keyshortcuts','Space');
+document.addEventListener('keydown',event=>{
+  if((event.code!=='Space' && event.key!==' ') || event.defaultPrevented || event.isComposing ||
+     event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)return;
+  if(award.open){
+    event.preventDefault();
+    if(!event.repeat)award.close();
+    return;
+  }
+  const el=event.target;
+  if(document.querySelector('dialog[open]') || el.isContentEditable ||
+     (el!==byId('spin') && el.closest('input,textarea,select,button,a[href],summary,[role="button"],[role="textbox"]')))return;
+  event.preventDefault();
+  if(!event.repeat && !spinning && !auto && !byId('spin').disabled)byId('spin').click();
+});
 attachForm('spin-form', () => {
   state.duration = byId('duration').valueAsNumber;
   spin();
