@@ -924,7 +924,7 @@ function reward(player,n,winner,done){
  byId('awardNext').textContent=winner?'Показать победителя':'Продолжить';
  let timer;
  award.onclose=()=>{clearTimeout(timer);done()};
- byId('awardNext').onclick=()=>award.close();
+ award.onclick=event=>{event.stopPropagation();if(award.open)award.close()};
  award.showModal();
  if(auto)timer=setTimeout(()=>award.close(),Math.max(3500,state.autoPause*1000));
 }
